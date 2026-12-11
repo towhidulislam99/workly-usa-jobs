@@ -2,8 +2,9 @@ name: Daily Auto-Post Jobs & Career Blog
 
 on:
   schedule:
-    # 13:00 UTC = 8:00 AM EST (New York / Toronto) & 1:00 PM GMT (London) — Tier-1 morning peak
-    - cron: '0 13 * * *'
+    # 7 staggered runs/day every 2 hours during US peak hours (7 AM–7 PM EST / 6 AM–4 PM PST)
+    # 12:00 & 20:00 UTC also publish 1 career blog post each (total: 7 jobs + 2 blogs/day)
+    - cron: '0 0,12,14,16,18,20,22 * * *'
   workflow_dispatch:
 
 permissions:

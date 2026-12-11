@@ -251,12 +251,83 @@ function HomePage({ onSearch, onSelect, resolveHref, geoInfo }) {
   </>
 }
 
+function getWeeklyPayEstimate(pay = '') {
+  if (!pay || !pay.includes('/hr')) return ''
+  const currency = pay.includes('£') ? '£' : pay.includes('CA$') ? 'CA$' : '$'
+  const rangeMatch = pay.match(/(\d+(?:\.\d+)?)\s*[–-]\s*\$?£?CA\$?(\d+(?:\.\d+)?)/)
+  if (rangeMatch) {
+    const minW = Math.round(Number(rangeMatch[1]) * 40)
+    const maxW = Math.round(Number(rangeMatch[2]) * 40)
+    return `Est. ${currency}${minW.toLocaleString()}–${currency}${maxW.toLocaleString()}/wk (40h)`
+  }
+  const singleMatch = pay.match(/(\d+(?:\.\d+)?)/)
+  if (singleMatch) {
+    const wk = Math.round(Number(singleMatch[1]) * 40)
+    return `Est. ~${currency}${wk.toLocaleString()}/wk (40h)`
+  }
+  return ''
+}
+
+function renderParagraphs(text = '') {
+  return String(text).split(/\n\n+/).filter(Boolean).map((p, idx) => <p key={idx}>{p}</p>)
+}
+
+function JobFaqSection({ faqs = [] }) {
+  const [openIdx, setOpenIdx] = useState(0)
+  if (!faqs.length) return null
+  return <section className="partner-detail-section job-faq-section">
+    <h2>Frequently asked questions</h2>
+    <div className="job-faq-list">
+      {faqs.map((item, idx) => <div className={`job-faq-item ${openIdx === idx ? 'is-open' : ''}`} key={item.q}>
+        <button type="button" className="job-faq-question" aria-expanded={openIdx === idx} onClick={() => setOpenIdx(openIdx === idx ? -1 : idx)}>
+          <span>{item.q}</span>
+          <Icon name="chevron" size={16} />
+        </button>
+        {openIdx === idx ? <p className="job-faq-answer">{item.a}</p> : null}
+      </div>)}
+    </div>
+  </section>
+}
+
+function QuickAlertBox() {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('')
+  const submit = async (event) => {
+    event.preventDefault()
+    if (!email.trim()) return
+    setStatus('sending')
+    try {
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), source: 'jobs-alert-bar' })
+      }).catch(() => {})
+    } finally {
+      setStatus('done')
+      setEmail('')
+    }
+  }
+  return <section className="job-alert-strip">
+    <div>
+      <span className="section-label">Daily job alerts</span>
+      <h3>Get new US, UK &amp; Canada openings in your inbox.</h3>
+      <p>Free daily digest of high-pay warehouse, delivery, retail, and remote roles.</p>
+    </div>
+    {status === 'done'
+      ? <div className="job-alert-done"><Icon name="check" size={18} /> You’re subscribed to daily Workly job alerts!</div>
+      : <form className="job-alert-form" onSubmit={submit}>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email address" aria-label="Email for job alerts" />
+          <button className="button button-teal" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Saving...' : 'Get Alerts'}</button>
+        </form>}
+  </section>
+}
+
 function JobsPage({ onSelect, onSave, saved, resolveHref, liveOffers }) {
   const params = new URLSearchParams(window.location.search)
   const [query, setQuery] = useState(params.get('query') || '')
   const [location, setLocation] = useState(params.get('location') || '')
   const [sort, setSort] = useState('Relevance')
-  const [filters, setFilters] = useState({ fullTime: false, partTime: false, remote: false, verified: false })
+  const [filters, setFilters] = useState({ fullTime: false, partTime: false, remote: false, verified: false, savedOnly: false })
   const [payRange, setPayRange] = useState('Any pay')
   const [distance, setDistance] = useState('Any distance')
   const [mobileFilters, setMobileFilters] = useState(false)
@@ -273,33 +344,36 @@ function JobsPage({ onSelect, onSave, saved, resolveHref, liveOffers }) {
       const matchesType = (!filters.fullTime && !filters.partTime) || (filters.fullTime && job.schedule.toLowerCase().includes('full-time')) || (filters.partTime && job.schedule.toLowerCase().includes('part-time'))
       const matchesRemote = !filters.remote || job.remote
       const matchesVerified = !filters.verified || ['Verified pay', 'Benefits included', 'Top employer', 'Hiring now'].includes(job.badge)
+      const matchesSaved = !filters.savedOnly || saved.includes(job.id)
       const matchesPay = payRange === 'Any pay' || (payRange === '$20+/hr' && job.payValue >= 20) || (payRange === '$30+/hr' && job.payValue >= 30)
       const miles = Number.parseFloat(job.distance)
       const matchesDistance = distance === 'Any distance' || (distance === 'Within 5 miles' && !job.remote && miles <= 5) || (distance === 'Remote only' && job.remote)
-      return matchesQuery && matchesLocation && matchesType && matchesRemote && matchesVerified && matchesPay && matchesDistance
+      return matchesQuery && matchesLocation && matchesType && matchesRemote && matchesVerified && matchesSaved && matchesPay && matchesDistance
     })
     if (sort === 'Newest') result.sort((a, b) => a.postedValue - b.postedValue)
     if (sort === 'Pay: high to low') result.sort((a, b) => b.payValue - a.payValue)
     return result
-  }, [query, location, sort, filters, payRange, distance, browseJobs])
+  }, [query, location, sort, filters, payRange, distance, browseJobs, saved])
   const applySearch = (event) => { event.preventDefault(); setQuery(queryDraft); setLocation(locationDraft); navigate(`/jobs?query=${encodeURIComponent(queryDraft)}&location=${encodeURIComponent(locationDraft)}`) }
   const toggle = (key) => setFilters((old) => ({ ...old, [key]: !old[key] }))
-  const clearFilters = () => { setFilters({ fullTime: false, partTime: false, remote: false, verified: false }); setPayRange('Any pay'); setDistance('Any distance') }
-  return <><Header compact /><main className="results-page"><div className="results-hero"><div className="page-width"><span className="section-label">Your next move starts here</span><h1>Find a role that<br /><em>fits your life.</em></h1><form className="results-search" onSubmit={applySearch}><div><Icon name="search" size={19} /><input aria-label="Search jobs" value={queryDraft} onChange={(e) => setQueryDraft(e.target.value)} placeholder="Job title, skill, or company" /></div><div><Icon name="pin" size={19} /><input aria-label="Search location" value={locationDraft} onChange={(e) => setLocationDraft(e.target.value)} placeholder="City, country, or remote" /></div><button className="button button-teal" type="submit">Update search</button></form></div></div><div className="page-width results-layout"><aside className={`filter-sidebar ${mobileFilters ? 'is-open' : ''}`}><div className="filter-head"><strong>Filter jobs</strong><button onClick={() => setMobileFilters(false)} aria-label="Close filters"><Icon name="close" size={18} /></button></div><div className="filter-group"><span>Schedule</span><label><input type="checkbox" checked={filters.fullTime} onChange={() => toggle('fullTime')} /> Full-time <small>2,840</small></label><label><input type="checkbox" checked={filters.partTime} onChange={() => toggle('partTime')} /> Part-time <small>1,190</small></label><label><input type="checkbox" checked={filters.remote} onChange={() => toggle('remote')} /> Remote <small>480</small></label></div><div className="filter-group"><span>Job details</span><label><input type="checkbox" checked={filters.verified} onChange={() => toggle('verified')} /> Verified pay <small>1,760</small></label></div><div className="filter-group"><span>Pay &amp; distance</span><select className="filter-select" aria-label="Pay range" value={payRange} onChange={(e) => setPayRange(e.target.value)}><option>Any pay</option><option>$20+/hr</option><option>$30+/hr</option></select><select className="filter-select" aria-label="Distance" value={distance} onChange={(e) => setDistance(e.target.value)}><option>Any distance</option><option>Within 5 miles</option><option>Remote only</option></select></div><button className="clear-filters" onClick={clearFilters}>Clear all filters</button><TallAdSlot /><TallAdSlot /></aside><div className="results-content"><div className="results-toolbar"><div><button className="mobile-filter-button" onClick={() => setMobileFilters(true)}><Icon name="target" size={16} /> Filters</button><strong>{filteredJobs.length} jobs</strong><span>{query || location ? 'matching your search' : 'worth a look today'}</span></div><label className="sort-control">Sort by <select value={sort} onChange={(e) => setSort(e.target.value)}><option>Relevance</option><option>Newest</option><option>Pay: high to low</option></select></label></div>{filteredJobs.length ? <div className="results-list">{filteredJobs.map((job, index) => <React.Fragment key={job.id}><JobCard job={job} onSelect={onSelect} onSave={onSave} saved={saved.includes(job.id)} />{index % 2 === 1 && index < 6 ? <FeaturedAdSlot href={featuredAdLinks[Math.floor(index / 2)]} /> : null}</React.Fragment>)}</div> : <div className="empty-state"><div className="empty-icon"><Icon name="search" size={28} /></div><h2>No exact matches yet.</h2><p>Try a broader job title, nearby city, or remove a filter. There are new roles added every day.</p><button className="button button-teal" onClick={() => { setQuery(''); setLocation(''); setQueryDraft(''); setLocationDraft(''); clearFilters() }}>Show all jobs</button></div>}</div><aside className="results-ad-column"><FeaturedAdSlot href={featuredAdLinks[0]} /><TallAdSlot /><TallAdSlot /></aside></div>{liveOffers.length ? <section className="section partner-opportunities page-width"><div className="section-heading compact-heading"><div><span className="section-label">Matched to your location</span><h2>Local &amp; partner <em>openings.</em></h2></div><p>Active opportunities currently available in your region.</p></div><div className="cpa-jobs-grid partner-jobs-grid">{liveOffers.slice(0, 6).map((offer, idx) => <article key={offer.id || idx} className={`cpa-job-card cpa-${['teal', 'orange', 'navy', 'purple', 'coral', 'blue'][idx % 6]}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(16,36,43,.18), rgba(16,36,43,.92)), url("${featuredImageFallback}")`, backgroundPosition: 'center' }}><div className="cpa-job-shade"></div><div className="cpa-job-content"><span className="cpa-job-label">Regional match</span><h3>{offer.title}</h3><p className="cpa-job-note">{offer.description || 'Verified local partner opening available in your area.'}</p><div className="cpa-actions"><a className="button button-light cpa-apply" href={offer.url} target="_blank" rel="sponsored noopener noreferrer">Apply Now <Icon name="external" size={15} /></a></div></div></article>)}</div></section> : null}<div className="page-width"><NativeAdSlot /></div><section className="section partner-opportunities page-width"><div className="section-heading compact-heading"><div><span className="section-label">More partner opportunities</span><h2>More jobs to <em>explore.</em></h2></div><p>Additional listings from Workly partners are available here.</p></div><div className="cpa-jobs-grid partner-jobs-grid">{popularPartnerJobs.map((job) => <CpaJobCard key={job.id} job={job} onDetails={(id) => navigate(`/jobs/partner/${id}`)} resolveHref={resolveHref} />)}</div></section><section className="jobs-footer-ad page-width"><FeaturedAdSlot href={featuredAdLinks[2]} /></section></main><Footer /></>
+  const clearFilters = () => { setFilters({ fullTime: false, partTime: false, remote: false, verified: false, savedOnly: false }); setPayRange('Any pay'); setDistance('Any distance') }
+  return <><Header compact /><main className="results-page"><div className="results-hero"><div className="page-width"><span className="section-label">Your next move starts here</span><h1>Find a role that<br /><em>fits your life.</em></h1><form className="results-search" onSubmit={applySearch}><div><Icon name="search" size={19} /><input aria-label="Search jobs" value={queryDraft} onChange={(e) => setQueryDraft(e.target.value)} placeholder="Job title, skill, or company" /></div><div><Icon name="pin" size={19} /><input aria-label="Search location" value={locationDraft} onChange={(e) => setLocationDraft(e.target.value)} placeholder="City, country, or remote" /></div><button className="button button-teal" type="submit">Update search</button></form></div></div><div className="page-width results-layout"><aside className={`filter-sidebar ${mobileFilters ? 'is-open' : ''}`}><div className="filter-head"><strong>Filter jobs</strong><button onClick={() => setMobileFilters(false)} aria-label="Close filters"><Icon name="close" size={18} /></button></div><div className="filter-group"><span>Schedule</span><label><input type="checkbox" checked={filters.fullTime} onChange={() => toggle('fullTime')} /> Full-time <small>2,840</small></label><label><input type="checkbox" checked={filters.partTime} onChange={() => toggle('partTime')} /> Part-time <small>1,190</small></label><label><input type="checkbox" checked={filters.remote} onChange={() => toggle('remote')} /> Remote <small>480</small></label></div><div className="filter-group"><span>Job details</span><label><input type="checkbox" checked={filters.verified} onChange={() => toggle('verified')} /> Verified pay <small>1,760</small></label><label><input type="checkbox" checked={filters.savedOnly} onChange={() => toggle('savedOnly')} /> Saved jobs <small>{saved.length}</small></label></div><div className="filter-group"><span>Pay &amp; distance</span><select className="filter-select" aria-label="Pay range" value={payRange} onChange={(e) => setPayRange(e.target.value)}><option>Any pay</option><option>$20+/hr</option><option>$30+/hr</option></select><select className="filter-select" aria-label="Distance" value={distance} onChange={(e) => setDistance(e.target.value)}><option>Any distance</option><option>Within 5 miles</option><option>Remote only</option></select></div><button className="clear-filters" onClick={clearFilters}>Clear all filters</button><TallAdSlot /><TallAdSlot /></aside><div className="results-content"><div className="results-toolbar"><div><button className="mobile-filter-button" onClick={() => setMobileFilters(true)}><Icon name="target" size={16} /> Filters</button><strong>{filteredJobs.length} jobs</strong><span>{query || location ? 'matching your search' : 'worth a look today'}</span></div><label className="sort-control">Sort by <select value={sort} onChange={(e) => setSort(e.target.value)}><option>Relevance</option><option>Newest</option><option>Pay: high to low</option></select></label></div>{filteredJobs.length ? <div className="results-list">{filteredJobs.map((job, index) => <React.Fragment key={job.id}><JobCard job={job} onSelect={onSelect} onSave={onSave} saved={saved.includes(job.id)} />{index % 2 === 1 && index < 6 ? <FeaturedAdSlot href={featuredAdLinks[Math.floor(index / 2)]} /> : null}</React.Fragment>)}</div> : <div className="empty-state"><div className="empty-icon"><Icon name="search" size={28} /></div><h2>No exact matches yet.</h2><p>Try a broader job title, nearby city, or remove a filter. There are new roles added every day.</p><button className="button button-teal" onClick={() => { setQuery(''); setLocation(''); setQueryDraft(''); setLocationDraft(''); clearFilters() }}>Show all jobs</button></div>}</div><aside className="results-ad-column"><FeaturedAdSlot href={featuredAdLinks[0]} /><TallAdSlot /><TallAdSlot /></aside></div><div className="page-width"><QuickAlertBox /></div>{liveOffers.length ? <section className="section partner-opportunities page-width"><div className="section-heading compact-heading"><div><span className="section-label">Matched to your location</span><h2>Local &amp; partner <em>openings.</em></h2></div><p>Active opportunities currently available in your region.</p></div><div className="cpa-jobs-grid partner-jobs-grid">{liveOffers.slice(0, 6).map((offer, idx) => <article key={offer.id || idx} className={`cpa-job-card cpa-${['teal', 'orange', 'navy', 'purple', 'coral', 'blue'][idx % 6]}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(16,36,43,.18), rgba(16,36,43,.92)), url("${featuredImageFallback}")`, backgroundPosition: 'center' }}><div className="cpa-job-shade"></div><div className="cpa-job-content"><span className="cpa-job-label">Regional match</span><h3>{offer.title}</h3><p className="cpa-job-note">{offer.description || 'Verified local partner opening available in your area.'}</p><div className="cpa-actions"><a className="button button-light cpa-apply" href={offer.url} target="_blank" rel="sponsored noopener noreferrer">Apply Now <Icon name="external" size={15} /></a></div></div></article>)}</div></section> : null}<div className="page-width"><NativeAdSlot /></div><section className="section partner-opportunities page-width"><div className="section-heading compact-heading"><div><span className="section-label">More partner opportunities</span><h2>More jobs to <em>explore.</em></h2></div><p>Additional listings from Workly partners are available here.</p></div><div className="cpa-jobs-grid partner-jobs-grid">{popularPartnerJobs.map((job) => <CpaJobCard key={job.id} job={job} onDetails={(id) => navigate(`/jobs/partner/${id}`)} resolveHref={resolveHref} />)}</div></section><section className="jobs-footer-ad page-width"><FeaturedAdSlot href={featuredAdLinks[2]} /></section></main><Footer /></>
 }
 
-function JobDetail({ job, onSave, saved, onBack, resolveHref }) {
+function JobDetail({ job, onSave, saved, onBack, resolveHref, onShare }) {
   const applyHref = resolveHref ? resolveHref(job) : (featuredJobs[0]?.href || '/jobs')
-  return <><Header compact /><main className="detail-page"><div className="detail-top"><div className="page-width"><button className="back-link" onClick={onBack}><Icon name="arrow" size={16} /> Back to search</button><div className="detail-intro"><EmployerMonogram job={job} large /><div><span className="section-label">{job.company}</span><h1>{job.title}</h1><div className="detail-location"><Icon name="pin" size={17} /> {job.location} <span>·</span> Posted {job.posted}</div></div><button className={`save-detail ${saved ? 'is-saved' : ''}`} onClick={() => onSave(job.id)}><Icon name="bookmark" size={18} /> {saved ? 'Saved' : 'Save job'}</button></div></div></div><div className="page-width detail-layout"><article className="detail-main"><div className="detail-pay-card"><div><span>Pay range</span><strong>{job.pay}</strong></div><div><span>Schedule</span><strong>{job.schedule}</strong></div><div><span>Workplace</span><strong>{job.remote ? 'Remote' : 'On-site'}</strong></div><span className="verified large-verified"><Icon name="check" size={14} /> {job.badge}</span></div><section className="detail-section"><h2>About the role</h2><p>{job.description}</p></section><section className="detail-section"><h2>What you’ll do</h2><ul className="detail-list">{job.responsibilities.map((item) => <li key={item}><Icon name="check" size={17} /> {item}</li>)}</ul></section><section className="detail-section"><h2>What you’ll bring</h2><ul className="detail-list">{job.qualifications.map((item) => <li key={item}><Icon name="check" size={17} /> {item}</li>)}</ul></section><section className="detail-section"><h2>Benefits &amp; perks</h2><div className="benefit-chips">{job.benefits.map((item) => <span key={item}><Icon name="spark" size={14} /> {item}</span>)}</div></section><div className="safety-note"><Icon name="shield" size={20} /><div><strong>Stay safe while you search</strong><p>Workly will never ask you to pay to apply or share sensitive financial information before an offer.</p></div></div></article><aside className="apply-card"><div className="apply-card-top"><span className="eyebrow">Ready when you are</span><h2>Make your move.</h2><p>Apply directly to {job.company} in a few simple steps.</p></div><a className="button button-teal apply-button" href={applyHref} target="_blank" rel="sponsored noopener noreferrer">Apply now <Icon name="external" size={16} /></a><span className="apply-note"><Icon name="shield" size={14} /> Your information stays private</span><div className="company-mini"><EmployerMonogram job={job} /><div><strong>{job.company}</strong><span>Hiring on Workly</span></div><Icon name="chevron" size={16} /></div><button className="report-link" onClick={() => navigate('/safety-guide')}>View safety guidelines</button></aside></div></main><Footer /></>
+  const weeklyEst = getWeeklyPayEstimate(job.pay)
+  return <><Header compact /><main className="detail-page"><div className="detail-top"><div className="page-width"><button className="back-link" onClick={onBack}><Icon name="arrow" size={16} /> Back to search</button><div className="detail-intro"><EmployerMonogram job={job} large /><div><span className="section-label">{job.company}</span><h1>{job.title}</h1><div className="detail-location"><Icon name="pin" size={17} /> {job.location} <span>·</span> Posted {job.posted}</div></div><div className="detail-intro-actions"><button className={`save-detail ${saved ? 'is-saved' : ''}`} onClick={() => onSave(job.id)}><Icon name="bookmark" size={18} /> {saved ? 'Saved' : 'Save job'}</button><button className="save-detail" onClick={onShare}><Icon name="external" size={16} /> Share</button></div></div></div></div><div className="page-width detail-layout"><article className="detail-main"><div className="detail-pay-card"><div><span>Pay range</span><strong>{job.pay}</strong>{weeklyEst ? <small className="weekly-est">{weeklyEst}</small> : null}</div><div><span>Schedule</span><strong>{job.schedule}</strong></div><div><span>Workplace</span><strong>{job.remote ? 'Remote' : 'On-site'}</strong></div><span className="verified large-verified"><Icon name="check" size={14} /> {job.badge}</span></div><section className="detail-section"><h2>About the role</h2><div className="rich-copy">{renderParagraphs(job.description)}</div></section>{job.shiftDetails ? <section className="detail-section"><h2>Shift &amp; schedule details</h2><p>{job.shiftDetails}</p></section> : null}<section className="detail-section"><h2>What you’ll do</h2><ul className="detail-list">{job.responsibilities.map((item) => <li key={item}><Icon name="check" size={17} /> {item}</li>)}</ul></section><section className="detail-section"><h2>What you’ll bring</h2><ul className="detail-list">{job.qualifications.map((item) => <li key={item}><Icon name="check" size={17} /> {item}</li>)}</ul></section><section className="detail-section"><h2>Benefits &amp; perks</h2><div className="benefit-chips">{job.benefits.map((item) => <span key={item}><Icon name="spark" size={14} /> {item}</span>)}</div></section>{job.hiringProcess?.length ? <section className="detail-section"><h2>How to apply &amp; hiring timeline</h2><ol className="hiring-steps">{job.hiringProcess.map((step) => <li key={step}>{step}</li>)}</ol></section> : null}<JobFaqSection faqs={job.faqs} /><div className="safety-note"><Icon name="shield" size={20} /><div><strong>Stay safe while you search</strong><p>Workly will never ask you to pay to apply or share sensitive financial information before an offer.</p></div></div></article><aside className="apply-card"><div className="apply-card-top"><span className="eyebrow">Ready when you are</span><h2>Make your move.</h2><p>Apply directly to {job.company} in a few simple steps.</p></div><a className="button button-teal apply-button" href={applyHref} target="_blank" rel="sponsored noopener noreferrer">Apply now <Icon name="external" size={16} /></a><span className="apply-note"><Icon name="shield" size={14} /> Your information stays private</span><div className="company-mini"><EmployerMonogram job={job} /><div><strong>{job.company}</strong><span>Hiring on Workly</span></div><Icon name="chevron" size={16} /></div><button className="report-link" onClick={() => navigate('/safety-guide')}>View safety guidelines</button></aside></div></main><Footer /></>
 }
 
-function PartnerJobDetail({ job, onBack, resolveHref }) {
+function PartnerJobDetail({ job, onBack, resolveHref, onSave, saved, onShare }) {
   const image = job.image || featuredImageFallback
   const applyHref = resolveHref ? resolveHref(job) : job.href
   const summary = getPartnerSummary(job)
   const responsibilities = job.responsibilities || []
   const qualifications = job.qualifications || []
   const benefits = job.benefits || []
+  const weeklyEst = getWeeklyPayEstimate(job.pay)
   return <>
     <Header compact />
     <main className="partner-detail-page">
@@ -311,20 +385,28 @@ function PartnerJobDetail({ job, onBack, resolveHref }) {
             <h1>{job.title}</h1>
             <p>{summary}</p>
             <span className="partner-detail-meta"><Icon name="pin" size={16} /> {job.location || 'United States'} <span>·</span> {job.schedule || 'Flexible'}</span>
-            <a className="button button-light partner-apply" href={applyHref} target="_blank" rel="sponsored noopener noreferrer">Apply Now <Icon name="external" size={16} /></a>
+            <div className="partner-hero-actions">
+              <a className="button button-light partner-apply" href={applyHref} target="_blank" rel="sponsored noopener noreferrer">Apply Now <Icon name="external" size={16} /></a>
+              <button className={`button button-outline-light ${saved ? 'is-saved' : ''}`} onClick={() => onSave(job.id)}><Icon name="bookmark" size={16} /> {saved ? 'Saved' : 'Save'}</button>
+              <button className="button button-outline-light" onClick={onShare}><Icon name="external" size={15} /> Share</button>
+            </div>
           </div>
         </article>
         <div className="partner-detail-layout">
           <article className="partner-copy">
             <div className="partner-summary">
-              <div><span>Pay range</span><strong>{job.pay || 'Competitive pay'}</strong></div>
+              <div><span>Pay range</span><strong>{job.pay || 'Competitive pay'}</strong>{weeklyEst ? <small className="weekly-est">{weeklyEst}</small> : null}</div>
               <div><span>Schedule</span><strong>{job.schedule || 'Full-time & Part-time'}</strong></div>
               <div><span>Location</span><strong>{job.location || 'United States'}</strong></div>
             </div>
             <section className="partner-detail-section partner-overview">
               <span className="section-label">About this opportunity</span>
-              <p>{job.description}</p>
+              <div className="rich-copy">{renderParagraphs(job.description)}</div>
             </section>
+            {job.shiftDetails ? <section className="partner-detail-section">
+              <h2>Shift &amp; schedule details</h2>
+              <p>{job.shiftDetails}</p>
+            </section> : null}
             {responsibilities.length ? <section className="partner-detail-section">
               <h2>What you’ll do</h2>
               <ul className="detail-list">{responsibilities.map((item) => <li key={item}><Icon name="check" size={17} /> {item}</li>)}</ul>
@@ -339,6 +421,11 @@ function PartnerJobDetail({ job, onBack, resolveHref }) {
                 ? <div className="benefit-chips">{benefits.map((item) => <span key={item}><Icon name="spark" size={14} /> {item}</span>)}</div>
                 : <p className="partner-detail-note">{partnerBenefitsNotice}</p>}
             </section>
+            {job.hiringProcess?.length ? <section className="partner-detail-section">
+              <h2>How to apply &amp; hiring timeline</h2>
+              <ol className="hiring-steps">{job.hiringProcess.map((step) => <li key={step}>{step}</li>)}</ol>
+            </section> : null}
+            <JobFaqSection faqs={job.faqs} />
             <NativeAdSlot />
             <div className="safety-note"><Icon name="shield" size={20} /><div><strong>Stay safe while you search</strong><p>Verify the destination and never share financial information to apply.</p></div></div>
           </article>
@@ -633,6 +720,9 @@ function updateSeo(path) {
   const graph = [pageEntity, SEO_WEBSITE, SEO_ORGANIZATION]
   if (jobPosting) {
     graph.unshift(jobPosting, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Workly', item: `${SEO_ORIGIN}/` }, { '@type': 'ListItem', position: 2, name: 'Jobs', item: `${SEO_ORIGIN}/jobs` }, { '@type': 'ListItem', position: 3, name: activeJob.title, item: canonical }] })
+    if (activeJob?.faqs?.length) {
+      graph.push({ '@type': 'FAQPage', mainEntity: activeJob.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
+    }
   } else if (blogPosting) {
     graph.unshift(blogPosting, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Workly', item: `${SEO_ORIGIN}/` }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SEO_ORIGIN}/blog` }, { '@type': 'ListItem', position: 3, name: blogPost.title, item: canonical }] })
   }
@@ -642,7 +732,12 @@ function updateSeo(path) {
 
 function App() {
   const [path, setPath] = useState(window.location.pathname)
-  const [saved, setSaved] = useState([])
+  const [saved, setSaved] = useState(() => {
+    try {
+      const raw = localStorage.getItem('workly_saved_jobs')
+      return raw ? JSON.parse(raw) : []
+    } catch { return [] }
+  })
   const [toast, setToast] = useState('')
   const [geoOffers, setGeoOffers] = useState([])
   const [geoInfo, setGeoInfo] = useState(null)
@@ -668,7 +763,16 @@ function App() {
 
   const onSearch = ({ query = '', location = '' }) => navigate(`/jobs?query=${encodeURIComponent(query)}&location=${encodeURIComponent(location)}`)
   const onSelect = (id) => navigate(id.startsWith('partner-') ? `/jobs/partner/${id}` : `/jobs/${id}`)
-  const onSave = (id) => setSaved((old) => old.includes(id) ? old.filter((savedId) => savedId !== id) : [...old, id])
+  const onSave = (id) => setSaved((old) => {
+    const next = old.includes(id) ? old.filter((savedId) => savedId !== id) : [...old, id]
+    try { localStorage.setItem('workly_saved_jobs', JSON.stringify(next)) } catch {}
+    return next
+  })
+  const onShare = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {})
+    setToast('Job link copied — ready to share')
+    window.setTimeout(() => setToast(''), 3200)
+  }
   const showSuccess = (message) => { setToast(message); window.setTimeout(() => setToast(''), 4200); navigate('/jobs') }
 
   let page
@@ -685,10 +789,10 @@ function App() {
     page = <BlogDetailPage post={post} resolveHref={resolveHref} />
   } else if (path.startsWith('/jobs/partner/')) {
     const job = featuredJobs.find((item) => item.id === path.split('/')[3]) || featuredJobs[0]
-    page = <PartnerJobDetail job={job} onBack={() => navigate('/jobs')} resolveHref={resolveHref} />
+    page = <PartnerJobDetail job={job} onBack={() => navigate('/jobs')} resolveHref={resolveHref} onSave={onSave} saved={saved.includes(job.id)} onShare={onShare} />
   } else if (path.startsWith('/jobs/')) {
     const job = jobs.find((item) => item.id === path.split('/')[2]) || jobs[0]
-    page = <JobDetail job={job} onSave={onSave} saved={saved.includes(job.id)} onBack={() => navigate('/jobs')} resolveHref={resolveHref} />
+    page = <JobDetail job={job} onSave={onSave} saved={saved.includes(job.id)} onBack={() => navigate('/jobs')} resolveHref={resolveHref} onShare={onShare} />
   } else if (path === '/jobs') page = <JobsPage onSelect={onSelect} onSave={onSave} saved={saved} resolveHref={resolveHref} liveOffers={geoOffers} />
   else page = <HomePage onSearch={onSearch} onSelect={onSelect} resolveHref={resolveHref} geoInfo={geoInfo} />
 

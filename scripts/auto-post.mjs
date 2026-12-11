@@ -108,7 +108,10 @@ Strict rules for every job:
 - Company: Realistic hiring team or partner employer name (e.g., "Metro Fulfillment Partners", "Thames Logistics Group", "Maple Leaf Care Services").
 - Location: Real city + state/region (e.g., "Dallas, TX", "Manchester, UK", "Toronto, ON", or "Remote · United States").
 - Pay: Realistic local hourly/annual range with proper currency ("$19–$25/hr" for US, "£13–£17/hr" for GB, "CA$21–CA$28/hr" for CA).
-- Description: 350–450 words split into 3–4 natural paragraphs covering: (1) Why this role matters & team environment, (2) Typical shift flow & daily expectations, (3) Pay transparency, schedule options, and growth path, (4) Clear, honest application steps. Sound like a real HR manager, never robotic or repetitive.
+- Description: 350–450 words split into 3–4 natural paragraphs separated by \\n\\n covering: (1) Why this role matters & team environment, (2) Typical shift flow & daily expectations, (3) Pay transparency, schedule options, and growth path, (4) Clear, honest application steps. Sound like a real HR manager, never robotic or repetitive.
+- Shift details: A concise 1-line summary of shift options (e.g., "Full-time & Part-time · Morning, evening, and weekend shifts · Weekly pay").
+- Hiring process: 3 clear numbered steps (e.g., ["1. Submit 3-minute online application.", "2. Confirm shift availability & location.", "3. Complete onboarding and start."]).
+- FAQs: 3 helpful job-specific Q&As ({ "q": "...", "a": "..." }) addressing experience, pay/schedule, and start timeline.
 - Responsibilities: 4–5 specific, practical bullet points.
 - Qualifications: 3–4 realistic bullet points (mentioning entry-level friendliness where appropriate).
 - Benefits: 3 concise benefit chips (e.g., "Weekly direct deposit", "Paid training", "Flexible shift blocks").
@@ -133,6 +136,9 @@ Return STRICT JSON matching this exact structure:
       "badge": "Hiring now | Verified pay | Remote | Flexible work | Benefits included",
       "remote": false,
       "description": "string",
+      "shiftDetails": "string",
+      "hiringProcess": ["string", "string", "string"],
+      "faqs": [{ "q": "string", "a": "string" }],
       "responsibilities": ["string"],
       "qualifications": ["string"],
       "benefits": ["string"]
@@ -182,6 +188,9 @@ Return STRICT JSON matching this exact structure:
       image: POSTER_IMAGES[idx % POSTER_IMAGES.length],
       href,
       description: job.description,
+      shiftDetails: job.shiftDetails || '',
+      hiringProcess: job.hiringProcess || [],
+      faqs: job.faqs || [],
       responsibilities: job.responsibilities || [],
       qualifications: job.qualifications || [],
       benefits: job.benefits || []

@@ -137,7 +137,13 @@ for (const job of partnerJobs) {
   const routePath = `/jobs/partner/${job.id}`
   const canonical = `${ORIGIN}${routePath}`
   const schema = buildJobPostingSchema(job, canonical)
-  const desc = `${job.description.slice(0, 140)} Pay: ${job.pay}.`.slice(0, 158)
+  const faqSchema = job.faqs?.length
+    ? { '@type': 'FAQPage', mainEntity: job.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+    : null
+  const graph = [schema, faqSchema].filter(Boolean)
+  const desc = `${job.description.replace(/\s+/g, ' ').slice(0, 140)} Pay: ${job.pay}.`.slice(0, 158)
+  const bodyParas = String(job.description || '').split(/\n\n+/).map((p) => `<p>${escapeHtml(p)}</p>`).join('')
+  const faqHtml = (job.faqs || []).map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')
   writeRoute(
     routePath,
     renderRouteHtml({
@@ -146,8 +152,8 @@ for (const job of partnerJobs) {
       description: desc,
       image: job.image,
       type: 'article',
-      jsonLdGraph: schema ? [schema] : [],
-      bodyFallback: `<h1>${escapeHtml(job.title)}</h1><p>${escapeHtml(job.description)}</p>`
+      jsonLdGraph: graph,
+      bodyFallback: `<h1>${escapeHtml(job.title)}</h1>${bodyParas}${faqHtml}`
     })
   )
   sitemapUrls.push({ loc: canonical, priority: '0.8', changefreq: 'weekly' })
@@ -157,7 +163,13 @@ for (const job of localJobs) {
   const routePath = `/jobs/${job.id}`
   const canonical = `${ORIGIN}${routePath}`
   const schema = buildJobPostingSchema(job, canonical)
-  const desc = `${job.description.slice(0, 140)} Pay: ${job.pay}.`.slice(0, 158)
+  const faqSchema = job.faqs?.length
+    ? { '@type': 'FAQPage', mainEntity: job.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+    : null
+  const graph = [schema, faqSchema].filter(Boolean)
+  const desc = `${job.description.replace(/\s+/g, ' ').slice(0, 140)} Pay: ${job.pay}.`.slice(0, 158)
+  const bodyParas = String(job.description || '').split(/\n\n+/).map((p) => `<p>${escapeHtml(p)}</p>`).join('')
+  const faqHtml = (job.faqs || []).map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')
   writeRoute(
     routePath,
     renderRouteHtml({
@@ -165,8 +177,8 @@ for (const job of localJobs) {
       title: `${job.title} | Jobs | Workly`,
       description: desc,
       type: 'article',
-      jsonLdGraph: schema ? [schema] : [],
-      bodyFallback: `<h1>${escapeHtml(job.title)}</h1><p>${escapeHtml(job.description)}</p>`
+      jsonLdGraph: graph,
+      bodyFallback: `<h1>${escapeHtml(job.title)}</h1>${bodyParas}${faqHtml}`
     })
   )
   sitemapUrls.push({ loc: canonical, priority: '0.8', changefreq: 'weekly' })

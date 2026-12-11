@@ -33,9 +33,10 @@ const COUNTRY_BY_HOUR = {
   22: 'GB',
   0: 'CA'
 }
-const targetCountry = COUNTRY_BY_HOUR[utcHour] || 'US'
+const targetCountry = COUNTRY_BY_HOUR[utcHour] || COUNTRY_BY_HOUR[(utcHour + 23) % 24] || 'US'
 const isManualRun = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch'
-const shouldPostBlog = utcHour === 12 || utcHour === 20 || isManualRun
+const blogsTodayCount = (blogsData.posts || []).filter((p) => p.datePosted === today).length
+const shouldPostBlog = isManualRun || (utcHour >= 12 && utcHour <= 15 && blogsTodayCount < 1) || (utcHour >= 20 && utcHour <= 23 && blogsTodayCount < 2)
 
 const POSTER_IMAGES = [
   '/assets/job-poster/Amazon Warehouse Jobs - (US).webp',

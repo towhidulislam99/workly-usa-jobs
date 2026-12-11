@@ -73,30 +73,55 @@ async function fetchFallbackOfferUrls() {
   return urls
 }
 
+async function callGeminiModel(modelName, prompt) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
+    })
+  })
+  if (res.ok) {
+    const data = await res.json()
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}'
+    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim()
+    return { ok: true, data: JSON.parse(cleaned) }
+  }
+  const errBody = await res.text().catch(() => '')
+  return { ok: false, error: `${modelName} HTTP ${res.status}: ${errBody.slice(0, 300)}` }
+}
+
 async function generateWithGemini(prompt) {
   if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY secret is missing in GitHub repository secrets')
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash']
+  const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash']
   let lastError = ''
-  for (const model of models) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
-      })
-    })
-    if (res.ok) {
-      const data = await res.json()
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}'
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim()
-      return JSON.parse(cleaned)
-    }
-    const errBody = await res.text().catch(() => '')
-    lastError = `${model} HTTP ${res.status}: ${errBody.slice(0, 300)}`
+
+  for (const model of candidateModels) {
+    const attempt = await callGeminiModel(model, prompt)
+    if (attempt.ok) return attempt.data
+    lastError = attempt.error
     console.warn(lastError)
   }
+
+  // Fallback: dynamically list models enabled for this API key
+  try {
+    const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(GEMINI_API_KEY)}`)
+    if (listRes.ok) {
+      const listData = await listRes.json()
+      const available = (listData.models || [])
+        .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map((m) => m.name.replace(/^models\//, ''))
+        .filter((name) => name.includes('gemini'))
+      for (const model of available.slice(0, 4)) {
+        const attempt = await callGeminiModel(model, prompt)
+        if (attempt.ok) return attempt.data
+        lastError = attempt.error
+      }
+    }
+  } catch {}
+
   throw new Error(`Gemini API failed: ${lastError}`)
 }
 

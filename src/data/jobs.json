@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261211-8",
+      "title": "Medical Assistant & Patient Care Coordinator — Chicago",
+      "company": "Midwest Health & Wellness Partners",
+      "location": "Chicago, IL",
+      "country": "US",
+      "pay": "$22–$28/hr",
+      "schedule": "Full-time",
+      "badge": "Hiring now",
+      "accent": "coral",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-11",
+      "validThrough": "2027-01-25",
+      "image": "/assets/generated/partner-20261211-8.webp",
+      "href": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8O9NvcTK1nc1&s1=workly_autopost&s7=null&s8=null&s9=5b245bd4c07e",
+      "description": "At Midwest Health & Wellness Partners, our clinical support team forms the vital bridge between patients and compassionate medical care. We are seeking a dedicated Medical Assistant & Patient Care Coordinator to join our fast-paced outpatient clinic in downtown Chicago. In this role, you will work hand-in-hand with physicians, nurses, and administrative staff to ensure every patient feels welcomed, supported, and thoroughly cared for from the moment they step through our doors. Your day-to-day efforts directly impact patient outcomes and help maintain our clinic's reputation for exceptional community healthcare.\n\nYour typical shift begins with preparing examination rooms, reviewing daily appointment schedules, and organizing patient charts. You will greet arrivals, take vital signs, record patient medical histories accurately in our electronic health record (EHR) system, and assist providers during minor medical procedures. Throughout the afternoon, you will handle follow-up communications, coordinate specialist referrals, and manage prescription refill requests with precision and empathy. No two days are identical, offering a dynamic environment where your multitasking and interpersonal skills truly shine.\n\nWe believe in transparent compensation and investing in our staff's long-term professional journey. The starting hourly rate for this position ranges from $22 to $28 per hour, determined by your certifications and prior clinical background. We offer multiple shift options including standard daytime hours and occasional rotating Saturday mornings with premium shift pay. Furthermore, full-time team members enjoy comprehensive health benefits, paid time off, and tuition reimbursement opportunities for those pursuing advanced nursing or healthcare administration certifications.\n\nApplying is straightforward and designed to respect your busy schedule. Simply review the qualifications below and submit your updated resume through our online application portal. Our talent acquisition team reviews submissions daily and reaches out via phone or email within 48 hours to schedule an initial introductory chat for qualified candidates. We look forward to discovering how your clinical dedication can strengthen our patient care community.",
+      "shiftDetails": "Monday through Friday, 8:00 AM – 4:30 PM, with optional rotating Saturday shifts (8:00 AM – 1:00 PM) paid at 1.5x.",
+      "hiringProcess": [
+        "Submit your online resume and brief application questionnaire.",
+        "Complete a 15-minute introductory phone screening with our HR coordinator.",
+        "Attend an in-person working interview and facility tour with the clinical practice manager."
+      ],
+      "faqs": [
+        {
+          "q": "What certifications are required to apply for this Medical Assistant role?",
+          "a": "Candidates must hold a current Certified Medical Assistant (CMA) or Registered Medical Assistant (RMA) credential, along with an active BLS/CPR certification."
+        },
+        {
+          "q": "How does overtime and weekend shift compensation work?",
+          "a": "Any hours worked beyond 40 hours per week are paid at time-and-a-half. Optional Saturday shifts include a flat $3/hr shift differential in addition to standard hourly pay."
+        },
+        {
+          "q": "What is the typical timeline from application to your first day on the job?",
+          "a": "The entire hiring process usually takes between 7 to 10 business days, with onboarding and orientation scheduled at the start of each month."
+        }
+      ],
+      "responsibilities": [
+        "Measure and record vital signs including blood pressure, heart rate, weight, and temperature accurately.",
+        "Prepare examination and treatment rooms, ensuring all medical instruments are properly sanitized and stocked.",
+        "Administer routine injections, draw blood samples, and assist physicians during clinical procedures as directed.",
+        "Manage electronic health records (EHR), update patient demographics, and securely file lab results.",
+        "Provide empathetic patient education regarding post-visit care instructions, medication schedules, and follow-up appointments."
+      ],
+      "qualifications": [
+        "High school diploma or GED required; completion of an accredited Medical Assisting program is mandatory.",
+        "Current Certified Medical Assistant (CMA) or Registered Medical Assistant (RMA) credential.",
+        "At least 1 year of hands-on experience in a fast-paced outpatient clinic, urgent care, or primary care setting.",
+        "Proficiency with modern electronic health record (EHR) systems and basic medical terminology."
+      ],
+      "benefits": [
+        "Comprehensive medical, dental, and vision insurance",
+        "Paid time off and paid federal holidays",
+        "Annual continuing education and certification stipend"
+      ]
+    },
+    {
       "id": "partner-0",
       "title": "Commercial & Residential Cleaning Associate",
       "company": "Verified Hiring Partner",

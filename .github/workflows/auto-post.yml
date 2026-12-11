@@ -2,7 +2,8 @@ name: Daily Auto-Post Jobs & Career Blog
 
 on:
   schedule:
-    - cron: '0 7 * * *'
+    # 13:00 UTC = 8:00 AM EST (New York / Toronto) & 1:00 PM GMT (London) — Tier-1 morning peak
+    - cron: '0 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -39,5 +40,4 @@ jobs:
           git config user.name "Workly Auto-Post Bot"
           git config user.email "bot@workly-jobs.pages.dev"
           git add src/data/jobs.json src/data/blogs.json public/sitemap.xml
-          git diff --cached --quiet || git commit -m "chore: daily auto-post jobs & blog ($(date -u +%Y-%m-%d))"
-          git push
+          git diff --cached --quiet || (git commit -m "chore: daily auto-post jobs & blog ($(date -u +%Y-%m-%d))" && git pull --rebase && git push)

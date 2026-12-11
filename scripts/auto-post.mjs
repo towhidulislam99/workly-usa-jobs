@@ -71,7 +71,8 @@ async function generateWithGemini(prompt) {
   if (!res.ok) throw new Error(`Gemini API error: ${res.status}`)
   const data = await res.json()
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}'
-  return JSON.parse(rawText)
+  const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim()
+  return JSON.parse(cleaned)
 }
 
 async function pingIndexNow(urlList) {

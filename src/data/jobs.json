@@ -1,0 +1,788 @@
+{
+  "localJobs": [
+    {
+      "id": "northstar-customer",
+      "title": "Customer Success Associate",
+      "company": "Northstar Health",
+      "location": "Austin, TX",
+      "country": "US",
+      "distance": "3.2 mi",
+      "pay": "$22–$27/hr",
+      "payValue": 24.5,
+      "schedule": "Full-time",
+      "type": "Customer service",
+      "posted": "2h ago",
+      "postedValue": 2,
+      "datePosted": "2026-12-10",
+      "badge": "Verified pay",
+      "accent": "teal",
+      "remote": false,
+      "logo": "N",
+      "description": "Help members navigate a better healthcare experience from a team that cares about the whole person. You will guide patients and plan members through benefit questions, coordinate with clinical staff, and document clear resolutions so every interaction feels calm and supportive.",
+      "tags": ["Benefits from day one", "No weekends"],
+      "responsibilities": [
+        "Guide members through account and benefit questions",
+        "Partner with clinical teams to resolve complex requests",
+        "Turn recurring questions into clearer self-serve resources"
+      ],
+      "qualifications": [
+        "1+ year in customer support or hospitality",
+        "Clear, empathetic written and verbal communication",
+        "Comfort with learning new software quickly"
+      ],
+      "benefits": ["Medical, dental & vision", "401(k) with company match", "Annual learning stipend"]
+    },
+    {
+      "id": "lumen-warehouse",
+      "title": "Warehouse Associate — Evening Shift",
+      "company": "Lumen Logistics",
+      "location": "Phoenix, AZ",
+      "country": "US",
+      "distance": "5.8 mi",
+      "pay": "$19.50/hr",
+      "payValue": 19.5,
+      "schedule": "Part-time",
+      "type": "Warehouse",
+      "posted": "4h ago",
+      "postedValue": 4,
+      "datePosted": "2026-12-10",
+      "badge": "Hiring now",
+      "accent": "orange",
+      "remote": false,
+      "logo": "L",
+      "description": "Keep essentials moving with a safety-first logistics team and predictable evening hours. Ideal for reliable team players looking for weekly direct deposit and a structured 4-day evening schedule.",
+      "tags": ["Weekly pay", "4-day schedule"],
+      "responsibilities": [
+        "Pick and pack orders accurately",
+        "Load outbound shipments with a small crew",
+        "Keep work areas organized and safe"
+      ],
+      "qualifications": [
+        "Able to lift up to 50 lbs",
+        "Reliable transportation to the facility",
+        "Warehouse experience is helpful, not required"
+      ],
+      "benefits": ["Weekly direct deposit", "Shift differential", "Growth path into lead roles"]
+    },
+    {
+      "id": "harbor-retail",
+      "title": "Retail Team Lead",
+      "company": "Harbor & Pine",
+      "location": "Chicago, IL",
+      "country": "US",
+      "distance": "1.4 mi",
+      "pay": "$18–$21/hr",
+      "payValue": 19.5,
+      "schedule": "Full-time",
+      "type": "Retail",
+      "posted": "1d ago",
+      "postedValue": 24,
+      "datePosted": "2026-12-09",
+      "badge": "Top employer",
+      "accent": "navy",
+      "remote": false,
+      "logo": "H",
+      "description": "Lead a thoughtful retail team for a neighborhood brand known for quality goods and kind service. You will coach associates on the floor, manage opening and closing routines, and keep inventory moving smoothly.",
+      "tags": ["Growth opportunity", "Paid time off"],
+      "responsibilities": [
+        "Coach a team of 6–8 associates on the floor",
+        "Own opening and closing routines",
+        "Create a warm, on-brand customer experience"
+      ],
+      "qualifications": [
+        "2+ years in retail or service leadership",
+        "Comfort coaching and giving feedback",
+        "Weekend availability preferred"
+      ],
+      "benefits": ["Store discount", "Paid volunteer hours", "Quarterly performance bonus"]
+    },
+    {
+      "id": "brightline-product",
+      "title": "Product Support Specialist",
+      "company": "Brightline Software",
+      "location": "Remote · United States",
+      "country": "US",
+      "distance": "Remote",
+      "pay": "$54,000–$68,000/yr",
+      "payValue": 58,
+      "schedule": "Full-time",
+      "type": "Technology",
+      "posted": "1d ago",
+      "postedValue": 25,
+      "datePosted": "2026-12-09",
+      "badge": "Remote",
+      "accent": "purple",
+      "remote": true,
+      "logo": "B",
+      "description": "Make software feel simple for the people who use it every day. Join a small, generous remote-first support team helping customers over chat and email.",
+      "tags": ["Remote-first", "Home office budget"],
+      "responsibilities": [
+        "Solve product questions through chat and email",
+        "Share patterns with product and engineering",
+        "Create short, friendly help-center articles"
+      ],
+      "qualifications": [
+        "2+ years in SaaS support or customer success",
+        "Strong writing and troubleshooting skills",
+        "Curiosity and a collaborative mindset"
+      ],
+      "benefits": ["Fully remote within the US", "Home office budget", "Flexible PTO"]
+    },
+    {
+      "id": "cedar-barista",
+      "title": "Barista — Morning Crew",
+      "company": "Cedar & Co. Coffee",
+      "location": "Denver, CO",
+      "country": "US",
+      "distance": "2.7 mi",
+      "pay": "$16.75–$19/hr + tips",
+      "payValue": 17.8,
+      "schedule": "Part-time",
+      "type": "Food & beverage",
+      "posted": "2d ago",
+      "postedValue": 48,
+      "datePosted": "2026-12-08",
+      "badge": "Fast response",
+      "accent": "coral",
+      "remote": false,
+      "logo": "C",
+      "description": "Start the day with a close-knit crew, good coffee, and regulars who know your name. Enjoy daily tips, free shift drinks, and flexible morning scheduling.",
+      "tags": ["Tips daily", "Free shift meal"],
+      "responsibilities": [
+        "Craft coffee and tea drinks with care",
+        "Welcome guests and keep the bar moving",
+        "Reset the station for the next shift"
+      ],
+      "qualifications": [
+        "A warm, reliable approach to service",
+        "Morning availability three days a week",
+        "Coffee experience is welcome, not required"
+      ],
+      "benefits": ["Daily tips", "Free drinks on shift", "Flexible scheduling"]
+    },
+    {
+      "id": "atlas-nurse",
+      "title": "Registered Nurse — Primary Care",
+      "company": "Atlas Community Clinic",
+      "location": "Nashville, TN",
+      "country": "US",
+      "distance": "6.1 mi",
+      "pay": "$36–$43/hr",
+      "payValue": 39.5,
+      "schedule": "Full-time",
+      "type": "Healthcare",
+      "posted": "3d ago",
+      "postedValue": 72,
+      "datePosted": "2026-12-07",
+      "badge": "Benefits included",
+      "accent": "blue",
+      "remote": false,
+      "logo": "A",
+      "description": "Bring whole-person care to a welcoming community clinic with a low patient-to-provider ratio and a supportive 4-day work week.",
+      "tags": ["4-day work week", "Sign-on bonus"],
+      "responsibilities": [
+        "Provide compassionate primary care support",
+        "Coordinate referrals and follow-up",
+        "Educate patients and families on care plans"
+      ],
+      "qualifications": [
+        "Active RN license in Tennessee",
+        "2+ years primary care experience",
+        "Calm, clear communication style"
+      ],
+      "benefits": ["4-day work week", "CEU allowance", "Employer-paid family coverage"]
+    }
+  ],
+  "partnerJobs": [
+    {
+      "id": "partner-0",
+      "title": "Commercial & Residential Cleaning Associate",
+      "company": "Verified Hiring Partner",
+      "location": "United States",
+      "country": "US",
+      "pay": "$16–$23/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Hiring now",
+      "accent": "teal",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday-CleaningJobs.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=104&aff_id=4342",
+      "description": "Make a visible difference in the spaces people rely on every day. Cleaning associates help keep offices, homes, hotels, and commercial facilities fresh, orderly, and ready for the people who use them.\n\nA typical shift includes vacuuming or sweeping floors, sanitizing high-touch surfaces, cleaning restrooms, resetting rooms, and restocking supplies. The work suits someone dependable who notices the details and takes pride in leaving a space in great shape.\n\nWorksite, equipment, hours, physical requirements, and experience expectations vary by local employer. Many teams offer paid training, flexible morning or evening shifts, and weekly pay options.",
+      "responsibilities": [
+        "Clean and reset assigned rooms or work areas based on the site checklist",
+        "Sanitize high-touch surfaces, restock supplies, and handle waste safely",
+        "Report supply shortages, maintenance needs, or safety concerns promptly",
+        "Follow eco-friendly chemical handling and workplace safety standards"
+      ],
+      "qualifications": [
+        "Dependable attendance and a careful, detail-focused work style",
+        "Ability to follow site-specific cleaning and safety instructions",
+        "Comfort with standing, walking, and light lifting during shifts"
+      ],
+      "benefits": ["Flexible morning or evening shifts", "Weekly pay options", "Paid on-site training"]
+    },
+    {
+      "id": "partner-1",
+      "title": "Independent Delivery Driver — Amazon Flex",
+      "company": "Amazon Flex Partner Program",
+      "location": "United States",
+      "country": "US",
+      "pay": "$18–$25/hr",
+      "schedule": "Flexible blocks",
+      "badge": "Flexible schedule",
+      "accent": "orange",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday-AmazonFlexExclusive.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=108&aff_id=4342",
+      "description": "Like staying active and working independently? Delivery partners use the mobile routing app to reserve delivery blocks, pick up packages at local stations, and complete neighborhood drop-offs on their own schedule.\n\nDay-to-day tasks include checking in at a pickup hub, scanning and organizing packages in your vehicle, following turn-by-turn delivery directions, and capturing photo confirmation at drop-off. It is a strong fit for organized drivers who enjoy working solo.\n\nBlock availability, vehicle eligibility, insurance rules, and earnings vary by metro area. Review the local requirements and choose blocks that fit around your week.",
+      "responsibilities": [
+        "Reserve available delivery blocks and review pickup station instructions",
+        "Scan, load, and handle customer packages carefully",
+        "Complete neighborhood drop-offs accurately using navigation tools",
+        "Document any access or delivery issues directly in the driver workflow"
+      ],
+      "qualifications": [
+        "Valid driver license, eligible vehicle, and active auto insurance",
+        "Smartphone with GPS and reliable mobile data",
+        "Strong time management and safe driving habits"
+      ],
+      "benefits": ["Choose your own delivery blocks", "Direct deposit payouts", "Work independently"]
+    },
+    {
+      "id": "partner-2",
+      "title": "Store Associate & Stocker — Aldi Openings",
+      "company": "Retail Store Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$17–$22/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Hiring now",
+      "accent": "navy",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday-Aldi.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=111&aff_id=4342",
+      "description": "Help grocery shoppers get in, find fresh essentials, and get on with their day. Store team members contribute to a fast, friendly shopping experience and keep aisles clean and well-stocked.\n\nDepending on the opening, a shift may include stocking and rotating perishable and dry goods, assisting shoppers, operating a fast checkout lane, unloading deliveries, and keeping the sales floor tidy. Warehouse and distribution roles are also available in select regions.\n\nFull-time and part-time positions offer structured schedules, competitive starting pay, and opportunities to grow into shift lead roles.",
+      "responsibilities": [
+        "Stock, rotate, and merchandise products to keep shelves full and neat",
+        "Assist shoppers and operate checkout registers accurately",
+        "Unload incoming trucks and organize backroom inventory",
+        "Maintain clean, safe aisles and display areas"
+      ],
+      "qualifications": [
+        "Friendly communication and a helpful attitude with customers",
+        "Reliable teamwork and attention to store safety procedures",
+        "Ability to work at a steady pace and lift grocery cases"
+      ],
+      "benefits": ["Competitive hourly pay", "Paid training", "Advancement into shift lead roles"]
+    },
+    {
+      "id": "partner-3",
+      "title": "Production, Service & Operations Associate — Tesla",
+      "company": "EV & Clean Energy Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$22–$34/hr",
+      "schedule": "Full-time",
+      "badge": "Top employer",
+      "accent": "purple",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday-Tesla.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=112&aff_id=4342",
+      "description": "Bring your hands-on skills to work that helps build, service, or support electric vehicles and clean energy operations. Openings span manufacturing assembly, vehicle service centers, logistics, and customer delivery teams.\n\nDay-to-day work depends on the department, involving quality inspections, following precision safety and assembly procedures, troubleshooting technical issues, or coordinating parts and vehicle deliveries with teammates.\n\nConfirm the specific facility, shift pattern, and technical prerequisites in the full posting before submitting your application.",
+      "responsibilities": [
+        "Follow safety, quality, and standard operating procedures on every shift",
+        "Support assembly, vehicle service, logistics, or delivery operations",
+        "Inspect parts and report quality variances to team leads",
+        "Collaborate with cross-functional technicians and supervisors"
+      ],
+      "qualifications": [
+        "Relevant mechanical, warehouse, or customer-facing experience",
+        "Strong attention to safety, precision, and documented workflows",
+        "Willingness to learn role-specific tools and diagnostic systems"
+      ],
+      "benefits": ["Competitive base pay", "Career progression paths", "Comprehensive benefits options"]
+    },
+    {
+      "id": "partner-4",
+      "title": "Store & Fulfillment Associate — Walmart",
+      "company": "Retail & Fulfillment Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$16–$23/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Hiring now",
+      "accent": "coral",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday-Walmart-US.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=114&aff_id=4342",
+      "description": "Find a dependable local role where your work helps families and communities get everyday essentials. Opportunities include retail store associates, personal shoppers, overnight stockers, and e-commerce fulfillment center teams.\n\nStore roles focus on assisting customers, picking online pickup orders, and keeping shelves organized. Fulfillment roles concentrate on staging inventory, packing shipments, and moving orders safely through distribution hubs.\n\nMultiple shift blocks are available, including daytime, evening, and overnight differentials.",
+      "responsibilities": [
+        "Help shoppers locate items, stock merchandise, or prepare online orders",
+        "Keep sales floors, staging areas, and backrooms organized",
+        "Follow store and facility safety guidelines",
+        "Support checkout or curbside pickup during busy hours"
+      ],
+      "qualifications": [
+        "Dependability and a helpful, team-oriented mindset",
+        "Ability to follow instructions and work comfortably on your feet",
+        "Availability for assigned daytime, evening, or weekend shifts"
+      ],
+      "benefits": ["Flexible shift options", "Paid training", "Store & education perks"]
+    },
+    {
+      "id": "partner-5",
+      "title": "Package Handler & Delivery Associate — FedEx",
+      "company": "Logistics & Courier Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$18–$26/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Urgent hiring",
+      "accent": "blue",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday - FedEx Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=115&aff_id=4342",
+      "description": "Keep packages moving and connect customers with time-sensitive deliveries. Logistics and hub operations roles support package sorting, trailer loading, ramp operations, and local route delivery.\n\nShifts are active and team-oriented—ideal for people who prefer hands-on work over sitting at a desk. Depending on your role, you will scan labels, sort shipments by ZIP code, load delivery vans, or run a local route.\n\nMorning, twilight, and overnight shifts are frequently available with weekly pay options.",
+      "responsibilities": [
+        "Scan, sort, load, and unload packages according to hub safety rules",
+        "Verify shipping labels and route codes for accurate dispatch",
+        "Support local pickup, delivery, or customer counter tasks",
+        "Work safely around conveyors and loading docks"
+      ],
+      "qualifications": [
+        "Reliable attendance and strong attention to package details",
+        "Ability to lift and maneuver packages safely",
+        "Valid driver license required for courier and route driver roles"
+      ],
+      "benefits": ["Weekly pay", "Tuition assistance options", "Part-time & full-time shifts"]
+    },
+    {
+      "id": "partner-6",
+      "title": "Airport Ground Crew & Passenger Services Associate",
+      "company": "Aviation & Travel Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$18–$27/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Benefits included",
+      "accent": "teal",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Airport Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=124&aff_id=4342",
+      "description": "Help busy airports run smoothly for travelers and airline crews. Airport opportunities span passenger check-in assistance, baggage handling, ramp support, cabin cleaning, retail concessions, and terminal security support.\n\nThe environment is fast-paced and team-driven. Whether greeting passengers at the gate or coordinating luggage on the ramp, clear communication and safety awareness are key.\n\nMany airport employers provide paid training, transit perks, and travel benefits after onboarding.",
+      "responsibilities": [
+        "Assist travelers with check-in, boarding, or terminal directions",
+        "Handle baggage, cargo, or ramp equipment safely on schedule",
+        "Maintain clean, ready cabins and passenger service areas",
+        "Follow FAA, TSA, and airport safety regulations strictly"
+      ],
+      "qualifications": [
+        "Clear communication, punctuality, and a service-first attitude",
+        "Ability to pass standard airport background and badging checks",
+        "Flexibility for early morning, evening, or weekend airport shifts"
+      ],
+      "benefits": ["Travel & flight perks", "Paid airport training", "Full-time benefits"]
+    },
+    {
+      "id": "partner-7",
+      "title": "Consumer Food Taster & Sensory Panelist",
+      "company": "Consumer Research Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$20–$35/session",
+      "schedule": "Flexible / Part-time",
+      "badge": "Flexible work",
+      "accent": "orange",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/OnlyGreatJobs - Food Taster - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=125&aff_id=4342",
+      "description": "Share your palate and attention to detail with food and beverage brands developing new products. Sensory panelists sample approved food items and provide structured feedback on flavor, texture, aroma, and packaging.\n\nSessions may take place at local testing labs or through eligible at-home sample kits. You will follow simple tasting instructions and complete a candid evaluation survey.\n\nEligibility, dietary screening, session length, and compensation vary by study.",
+      "responsibilities": [
+        "Review study guidelines and food-safety instructions carefully",
+        "Sample assigned products and evaluate flavor, texture, and quality",
+        "Submit honest, detailed feedback through digital study surveys"
+      ],
+      "qualifications": [
+        "Meet age, location, and dietary screening requirements",
+        "Ability to follow tasting protocols and describe sensory details",
+        "Reliable internet access for scheduling and survey completion"
+      ],
+      "benefits": ["Flexible session scheduling", "No prior experience needed", "Paid per completed study"]
+    },
+    {
+      "id": "partner-8",
+      "title": "Remote Customer Support & Data Entry Specialist",
+      "company": "Remote Work Partners",
+      "location": "Remote · United States",
+      "country": "US",
+      "pay": "$18–$28/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Remote",
+      "accent": "navy",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday - Work From Home - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=116&aff_id=4342",
+      "description": "Put your communication and organizational skills to work from your home office. Remote openings include customer support, live chat assistance, appointment scheduling, virtual administration, and data entry.\n\nDepending on the role, you will answer customer inquiries via email or phone, update CRM records accurately, and resolve routine account questions while protecting customer privacy.\n\nCheck each listing for state residency eligibility, internet speed requirements, and whether equipment is provided.",
+      "responsibilities": [
+        "Respond to customer questions clearly via chat, email, or phone",
+        "Update account records, schedules, and tickets accurately",
+        "Escalate complex issues to specialized support teams",
+        "Follow remote data privacy and security guidelines"
+      ],
+      "qualifications": [
+        "Clear written and verbal communication skills",
+        "Quiet workspace with reliable high-speed internet",
+        "Comfort learning web-based support and CRM tools"
+      ],
+      "benefits": ["Work from home", "Flexible full-time or part-time hours", "Zero commute"]
+    },
+    {
+      "id": "partner-9",
+      "title": "Merchandising, Warehouse & Route Associate — PepsiCo",
+      "company": "Beverage & Distribution Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$19–$28/hr",
+      "schedule": "Full-time",
+      "badge": "Hiring now",
+      "accent": "purple",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/StartACareerToday - Pepsi.webp",
+      "href": "https://exoticlead.com/track.php?offer_id=113&aff_id=4342",
+      "description": "Help keep popular beverage and snack brands stocked across local grocery stores and distribution centers. Openings include retail merchandisers, warehouse loaders, production operators, and route delivery drivers.\n\nDepending on the role, you may build attractive store displays, rotate stock, pick warehouse orders, or deliver cases to retail accounts on an assigned route.\n\nMany positions include competitive hourly pay, paid training, and full-time benefits.",
+      "responsibilities": [
+        "Restock shelves, coolers, and promotional displays at retail locations",
+        "Pick, palletize, or transport beverage products safely",
+        "Coordinate inventory levels with store managers and route leads",
+        "Maintain neat, safe storage and merchandising areas"
+      ],
+      "qualifications": [
+        "Dependable attendance and safe product-handling habits",
+        "Ability to lift and move beverage cases when required",
+        "Valid driver license for merchandising and route roles"
+      ],
+      "benefits": ["Competitive starting pay", "Paid training", "Full-time career paths"]
+    },
+    {
+      "id": "partner-10",
+      "title": "Media Operations, Tech & Studio Support Roles",
+      "company": "Entertainment & Streaming Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$24–$45/hr",
+      "schedule": "Full-time",
+      "badge": "Verified employer",
+      "accent": "coral",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/DailyJobs - Netflix Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=118&aff_id=4342",
+      "description": "Explore roles connected to streaming media, content operations, studio production support, and digital customer experience. Openings vary widely by department, from metadata and quality assurance to corporate and studio logistics.\n\nBecause media and entertainment teams hire for specialized projects as well as permanent positions, review the exact job description, location, and employer details carefully before applying.",
+      "responsibilities": [
+        "Review role-specific deliverables across content, tech, or studio operations",
+        "Coordinate schedules, assets, or customer support workflows with team leads",
+        "Maintain high quality and confidentiality standards on active projects"
+      ],
+      "qualifications": [
+        "Relevant experience matching the specific department or studio role",
+        "Strong communication and deadline management",
+        "Verify official employer domain before submitting personal documents"
+      ],
+      "benefits": ["Competitive industry compensation", "Remote & hybrid options on select teams", "Project & full-time roles"]
+    },
+    {
+      "id": "partner-11",
+      "title": "Medical Support, Front Desk & Clinical Care Roles",
+      "company": "Healthcare Hiring Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$20–$38/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Healthcare roles",
+      "accent": "blue",
+      "featured": true,
+      "popular": false,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Medical Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=120&aff_id=4342",
+      "description": "Support patients and healthcare teams in clinics, hospitals, and community practices. Medical opportunities span patient scheduling, medical reception, billing support, medical assisting, and licensed clinical care.\n\nRespectful communication, accurate record keeping, and patient privacy are central to every healthcare setting. Both entry-level administrative roles and credentialed clinical openings are available.",
+      "responsibilities": [
+        "Welcome patients, schedule appointments, and verify intake records",
+        "Coordinate smoothly with nurses, physicians, and billing staff",
+        "Follow HIPAA privacy, sanitation, and clinical safety protocols"
+      ],
+      "qualifications": [
+        "Clear, compassionate communication with patients and families",
+        "Required certification or state license for clinical roles",
+        "Attention to detail in electronic health records"
+      ],
+      "benefits": ["Health & dental options", "Daytime & shift schedules", "Stable healthcare career growth"]
+    },
+    {
+      "id": "partner-12",
+      "title": "Waste Management & Environmental Operations Crew",
+      "company": "Environmental Services Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$18–$28/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Hiring now",
+      "accent": "teal",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Waste Management - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=121&aff_id=4342",
+      "description": "Explore waste management and recycling roles helping communities stay clean, safe, and sustainable through dependable daily operations. Teams handle residential collection, commercial sorting, and facility upkeep.",
+      "responsibilities": [
+        "Collect, sort, and move waste and recycling materials safely",
+        "Keep routes, equipment, and work areas organized",
+        "Follow workplace safety and environmental procedures"
+      ],
+      "qualifications": [
+        "Reliable attendance and a safety-first mindset",
+        "Ability to work outdoors and lift job-related materials",
+        "Valid identification and dependable transportation"
+      ],
+      "benefits": ["Weekly pay options", "Training provided", "Growth opportunities"]
+    },
+    {
+      "id": "partner-13",
+      "title": "Part-Time Flexible Shift Associate",
+      "company": "Local Flex Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$16–$26/hr",
+      "schedule": "Part-time",
+      "badge": "Flexible work",
+      "accent": "orange",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/DailyJobs - Part Time Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=119&aff_id=4342",
+      "description": "Find part-time opportunities across customer service, retail, delivery, and local operations with schedules designed around your classes, family, or second job.",
+      "responsibilities": [
+        "Complete assigned shift responsibilities reliably",
+        "Work with teammates to keep daily operations moving",
+        "Follow workplace safety and service standards"
+      ],
+      "qualifications": [
+        "Reliable attendance and a positive attitude",
+        "Clear communication and willingness to learn",
+        "Availability for selected part-time shift blocks"
+      ],
+      "benefits": ["Flexible shifts", "Weekly pay options", "Local opportunities"]
+    },
+    {
+      "id": "partner-14",
+      "title": "Construction Laborer & Site Support Crew",
+      "company": "Construction & Trades Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$20–$36/hr",
+      "schedule": "Full-time",
+      "badge": "Popular listing",
+      "accent": "navy",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Construction Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=123&aff_id=4342",
+      "description": "Find construction opportunities with teams building commercial, residential, and infrastructure projects. Entry-level helpers and experienced tradespeople are both in high demand.",
+      "responsibilities": [
+        "Support skilled crews on active job sites",
+        "Prepare tools, materials, and work areas",
+        "Follow site safety rules and supervisor direction"
+      ],
+      "qualifications": [
+        "Comfort working on a physical job site",
+        "Strong teamwork and punctuality",
+        "Construction experience is helpful, not required"
+      ],
+      "benefits": ["On-the-job training", "Overtime opportunities", "Career advancement paths"]
+    },
+    {
+      "id": "partner-15",
+      "title": "Warehouse Fulfillment Associate — Amazon",
+      "company": "Warehouse & Fulfillment Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$18–$24/hr",
+      "schedule": "Part-time & Full-time",
+      "badge": "Hiring now",
+      "accent": "purple",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/Amazon Warehouse Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=128&aff_id=4342",
+      "description": "Keep customer orders moving in a fast-paced warehouse environment with flexible shift options, paid training, and clear safety standards.",
+      "responsibilities": [
+        "Pick, pack, and stage customer orders",
+        "Scan inventory accurately using handheld devices",
+        "Maintain a clean and safe work area"
+      ],
+      "qualifications": [
+        "Able to stand and move for an entire shift",
+        "Reliable and detail-oriented work style",
+        "No previous warehouse experience required"
+      ],
+      "benefits": ["Flexible shifts", "Weekly pay options", "Training provided"]
+    },
+    {
+      "id": "partner-16",
+      "title": "Hotel & Hospitality Housekeeping Associate",
+      "company": "Hospitality Hiring Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$16–$25/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Flexible work",
+      "accent": "coral",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Housekeeping - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=122&aff_id=4342",
+      "description": "Help hotels, resorts, and residential properties stay welcoming with housekeeping roles offering steady daytime schedules and hands-on independence.",
+      "responsibilities": [
+        "Clean and reset assigned rooms or spaces",
+        "Restock supplies and report maintenance issues",
+        "Follow quality and safety checklists"
+      ],
+      "qualifications": [
+        "Strong attention to detail",
+        "Able to work independently and on your feet",
+        "Professional and dependable approach"
+      ],
+      "benefits": ["Flexible scheduling", "Training available", "Local opportunities"]
+    },
+    {
+      "id": "partner-17",
+      "title": "Consumer Electronics & Product Reviewer",
+      "company": "Product Research Panel",
+      "location": "United States",
+      "country": "US",
+      "pay": "Product testing rewards",
+      "schedule": "Flexible / Part-time",
+      "badge": "Popular listing",
+      "accent": "blue",
+      "featured": false,
+      "popular": true,
+      "excludeJobSchema": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/Product Testers - AirPods Pro - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=130&aff_id=4342",
+      "description": "Explore consumer product testing opportunities and share honest feedback on everyday electronics and accessories through an online research panel.",
+      "responsibilities": [
+        "Review product instructions carefully",
+        "Complete surveys or feedback tasks accurately",
+        "Share clear, honest product feedback"
+      ],
+      "qualifications": [
+        "Attention to detail",
+        "Reliable internet access for online tasks",
+        "Eligible participant for the selected program"
+      ],
+      "benefits": ["Flexible timing", "Work from home options", "No fixed shift required"]
+    },
+    {
+      "id": "partner-18",
+      "title": "Local Route & Delivery Driver",
+      "company": "Delivery & Fleet Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$19–$32/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Popular listing",
+      "accent": "teal",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Driver Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=126&aff_id=4342",
+      "description": "Discover local driver opportunities delivering packages, supplies, and essential goods with daytime or flexible shift schedules.",
+      "responsibilities": [
+        "Complete assigned routes safely and on time",
+        "Provide courteous customer service",
+        "Maintain vehicle and delivery records"
+      ],
+      "qualifications": [
+        "Valid driver license and safe driving record",
+        "Reliable transportation where required",
+        "Comfort using navigation apps"
+      ],
+      "benefits": ["Flexible routes", "Weekly pay options", "Multiple shift choices"]
+    },
+    {
+      "id": "partner-19",
+      "title": "Registered & Licensed Practical Nurse (RN/LPN)",
+      "company": "Clinical Care Partners",
+      "location": "United States",
+      "country": "US",
+      "pay": "$28–$48/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Healthcare roles",
+      "accent": "orange",
+      "featured": false,
+      "popular": true,
+      "datePosted": "2026-12-10",
+      "validThrough": "2027-01-31",
+      "image": "/assets/job-poster/JobsListings - Nurse Jobs - (US).webp",
+      "href": "https://exoticlead.com/track.php?offer_id=127&aff_id=4342",
+      "description": "Connect with nursing opportunities supporting patients and care teams in hospitals, outpatient clinics, and community health settings.",
+      "responsibilities": [
+        "Provide compassionate patient support",
+        "Document care and communicate with the care team",
+        "Follow clinical, privacy, and safety standards"
+      ],
+      "qualifications": [
+        "Relevant nursing credentials for the selected role",
+        "Clear communication and calm judgment",
+        "Current authorization to work in your region"
+      ],
+      "benefits": ["Competitive pay ranges", "Multiple care settings", "Career growth opportunities"]
+    }
+  ]
+}

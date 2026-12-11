@@ -1,0 +1,43 @@
+name: Daily Auto-Post Jobs & Career Blog
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate daily jobs and blog post
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ADBLUEMEDIA_USER_ID: ${{ secrets.ADBLUEMEDIA_USER_ID }}
+          ADBLUEMEDIA_API_KEY: ${{ secrets.ADBLUEMEDIA_API_KEY }}
+          CPAGRIP_USER_ID: ${{ secrets.CPAGRIP_USER_ID }}
+          CPAGRIP_PUBKEY: ${{ secrets.CPAGRIP_PUBKEY }}
+        run: node scripts/auto-post.mjs
+
+      - name: Install dependencies and verify build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updated jobs, blogs, and sitemap
+        run: |
+          git config user.name "Workly Auto-Post Bot"
+          git config user.email "bot@workly-jobs.pages.dev"
+          git add src/data/jobs.json src/data/blogs.json public/sitemap.xml
+          git diff --cached --quiet || git commit -m "chore: daily auto-post jobs & blog ($(date -u +%Y-%m-%d))"
+          git push

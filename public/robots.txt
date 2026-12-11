@@ -4,4 +4,4 @@ Disallow: /signin
 Disallow: /create-profile
 Disallow: /api/
 
-Sitemap: https://workly-usa-jobs.netlify.app/sitemap.xml
+Sitemap: https://workly-jobs.pages.dev/sitemap.xml

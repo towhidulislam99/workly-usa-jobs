@@ -9,6 +9,8 @@ const ADBLUEMEDIA_USER_ID = process.env.ADBLUEMEDIA_USER_ID
 const ADBLUEMEDIA_API_KEY = process.env.ADBLUEMEDIA_API_KEY
 const CPAGRIP_USER_ID = process.env.CPAGRIP_USER_ID
 const CPAGRIP_PUBKEY = process.env.CPAGRIP_PUBKEY
+const CLOUDFLARE_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID
+const CLOUDFLARE_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN
 
 const JOBS_PATH = path.resolve('src/data/jobs.json')
 const BLOGS_PATH = path.resolve('src/data/blogs.json')
@@ -125,6 +127,51 @@ async function generateWithGemini(prompt) {
   throw new Error(`Gemini API failed: ${lastError}`)
 }
 
+async function generateWebpImage(imagePrompt, fileSlug, fallbackImage) {
+  if (!CLOUDFLARE_ACCOUNT_ID || !CLOUDFLARE_API_TOKEN || !imagePrompt) return fallbackImage
+  try {
+    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(CLOUDFLARE_ACCOUNT_ID)}/ai/run/@cf/black-forest-labs/flux-1-schnell`
+    const cleanPrompt = `${imagePrompt}. Ultra-clean realistic editorial photography, bright natural lighting, sharp focus, no text, no logos, no watermarks, no signs.`
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${CLOUDFLARE_API_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ prompt: cleanPrompt, steps: 4 })
+    })
+    if (!res.ok) {
+      console.warn(`Cloudflare AI image HTTP ${res.status}`)
+      return fallbackImage
+    }
+    const json = await res.json()
+    const base64 = json?.result?.image
+    if (!base64) return fallbackImage
+
+    const rawBuffer = Buffer.from(base64, 'base64')
+    const outDir = path.resolve('public/assets/generated')
+    fs.mkdirSync(outDir, { recursive: true })
+
+    try {
+      const { default: sharp } = await import('sharp')
+      const outPath = path.join(outDir, `${fileSlug}.webp`)
+      await sharp(rawBuffer)
+        .resize({ width: 960, withoutEnlargement: true })
+        .webp({ quality: 82, effort: 6 })
+        .toFile(outPath)
+      console.log(`Generated WebP image: /assets/generated/${fileSlug}.webp`)
+      return `/assets/generated/${fileSlug}.webp`
+    } catch {
+      const outPath = path.join(outDir, `${fileSlug}.png`)
+      fs.writeFileSync(outPath, rawBuffer)
+      return `/assets/generated/${fileSlug}.png`
+    }
+  } catch (err) {
+    console.warn('Image generation skipped:', err?.message || err)
+    return fallbackImage
+  }
+}
+
 async function pingIndexNow(urlList) {
   if (!urlList.length) return
   try {
@@ -175,6 +222,7 @@ Strict rules:
 - Responsibilities: 4–5 specific, practical bullet points.
 - Qualifications: 3–4 realistic bullet points.
 - Benefits: 3 concise benefit chips.
+- Image prompt: A 15-25 word realistic photography scene description for this job (e.g., "Friendly delivery driver in casual uniform holding parcel near a sunny modern home, candid editorial photo"). No text or signs.
 - Do NOT repeat any of these recent job titles: ${existingTitles}.
 
 ${blogInstruction}
@@ -196,7 +244,8 @@ Return STRICT JSON matching this exact structure:
     "faqs": [{ "q": "string", "a": "string" }],
     "responsibilities": ["string"],
     "qualifications": ["string"],
-    "benefits": ["string"]
+    "benefits": ["string"],
+    "imagePrompt": "string"
   },
   "blog": ${shouldPostBlog ? `{
     "slug": "unique-kebab-case-slug-${today}-${utcHour}",
@@ -205,6 +254,7 @@ Return STRICT JSON matching this exact structure:
     "category": "Salary & Hiring Guides | Remote Work Tips | Flexible Schedules | Career Advice",
     "country": "US · UK · Canada",
     "readTime": "5 min read",
+    "imagePrompt": "15-25 word realistic editorial photography scene matching this article, no text",
     "sections": [
       { "heading": "string", "paragraphs": ["string", "string"] }
     ]
@@ -225,6 +275,8 @@ Return STRICT JSON matching this exact structure:
     if (existingIds.has(id)) id = `${id}-${Date.now().toString().slice(-4)}`
     const slotIdx = (jobsData.partnerJobs?.length || 0) + utcHour
     const href = offerUrls[slotIdx % Math.max(offerUrls.length, 1)] || `${ORIGIN}/jobs`
+    const fallbackImg = POSTER_IMAGES[slotIdx % POSTER_IMAGES.length]
+    const jobImage = await generateWebpImage(job.imagePrompt || `Professional ${job.title} at work, modern bright environment`, id, fallbackImg)
     jobsData.partnerJobs.unshift({
       id,
       title: job.title,
@@ -240,7 +292,7 @@ Return STRICT JSON matching this exact structure:
       remote: Boolean(job.remote),
       datePosted: today,
       validThrough: validUntilDate,
-      image: POSTER_IMAGES[slotIdx % POSTER_IMAGES.length],
+      image: jobImage,
       href,
       description: job.description,
       shiftDetails: job.shiftDetails || '',
@@ -258,6 +310,8 @@ Return STRICT JSON matching this exact structure:
 
   const existingSlugs = new Set((blogsData.posts || []).map((p) => p.slug))
   if (blog?.slug && blog?.title && !existingSlugs.has(blog.slug)) {
+    const fallbackBlogImg = POSTER_IMAGES[(utcHour + 2) % POSTER_IMAGES.length]
+    const blogImage = await generateWebpImage(blog.imagePrompt || `Modern career planning and workplace photo for ${blog.title}`, `blog-${today.replace(/-/g, '')}-${utcHour}`, fallbackBlogImg)
     blogsData.posts.unshift({
       slug: blog.slug,
       title: blog.title,
@@ -266,7 +320,7 @@ Return STRICT JSON matching this exact structure:
       country: blog.country || 'US · UK · Canada',
       datePosted: today,
       readTime: blog.readTime || '5 min read',
-      image: POSTER_IMAGES[(utcHour + 2) % POSTER_IMAGES.length],
+      image: blogImage,
       relatedJobIds: jobsData.partnerJobs.slice(0, 3).map((j) => j.id),
       sections: blog.sections || []
     })

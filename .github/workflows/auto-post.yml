@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install sharp for WebP image optimization
+        run: npm install --no-save sharp
+
       - name: Generate daily jobs and blog post
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -29,6 +32,8 @@ jobs:
           ADBLUEMEDIA_API_KEY: ${{ secrets.ADBLUEMEDIA_API_KEY }}
           CPAGRIP_USER_ID: ${{ secrets.CPAGRIP_USER_ID }}
           CPAGRIP_PUBKEY: ${{ secrets.CPAGRIP_PUBKEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/auto-post.mjs
 
       - name: Install dependencies and verify build
@@ -36,9 +41,9 @@ jobs:
           npm ci
           npm run build
 
-      - name: Commit and push updated jobs, blogs, and sitemap
+      - name: Commit and push updated jobs, blogs, images, and sitemap
         run: |
           git config user.name "Workly Auto-Post Bot"
           git config user.email "bot@workly-jobs.pages.dev"
-          git add src/data/jobs.json src/data/blogs.json public/sitemap.xml
+          git add src/data/jobs.json src/data/blogs.json public/sitemap.xml public/assets/generated/
           git diff --cached --quiet || (git commit -m "chore: daily auto-post jobs & blog ($(date -u +%Y-%m-%d))" && git pull --rebase && git push)

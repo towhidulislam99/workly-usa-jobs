@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261212-14",
+      "title": "Residential Support Worker — Manchester",
+      "company": "Northern Care Pathways",
+      "location": "Manchester, Greater Manchester",
+      "country": "GB",
+      "pay": "£13.20–£15.00/hr",
+      "schedule": "Full-time & Part-time",
+      "badge": "Hiring now",
+      "accent": "navy",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-12",
+      "validThrough": "2027-01-26",
+      "image": "/assets/generated/partner-20261212-14.webp",
+      "href": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J6oYZquns2nF5&s1=workly_autopost&s7=null&s8=null&s9=fedd337b1cc2",
+      "description": "At Northern Care Pathways, we believe that providing consistent, dignified support changes lives. We are looking for compassionate, dependable individuals to join our supportive residential service in South Manchester, assisting young adults and adults with learning disabilities, autism, and complex communication needs. You will be joining an established, close-knit team that values patient listening, practical encouragement, and proactive teamwork. We do not expect you to have decades of prior healthcare experience; what matters most is genuine empathy, personal reliability, and a calm approach under pressure.\n\nA typical shift centres on helping residents live fulfilling, active days while maintaining their personal independence and wellbeing. Your responsibilities include assisting with morning routines, meal preparation, medication prompts, and facilitating local outings such as swimming sessions, cinema trips, or supported grocery shopping. You will document daily care notes, monitor changes in mood or physical health, and liaise closely with shift supervisors, visiting occupational therapists, and family members. While certain moments demand patience and emotional resilience, our low resident-to-staff ratios ensure you have the time to build meaningful, authentic connections rather than rushing through a checklist.\n\nWe offer starting pay of £13.20 to £15.00 per hour depending on qualifications, with enhanced weekend rates (+£1.50/hr) and bank holiday overtime. Contracts are offered on both full-time (37.5 hours per week) and part-time (22.5 to 30 hours per week) bases, built around balanced monthly rotas issued four weeks in advance to protect your work-life balance. Every team member receives fully funded training toward NVQ and Care Certificate Level 2 and Level 3 qualifications, creating clear progression into senior support worker and shift coordinator opportunities within 12 to 18 months.\n\nWe value transparent and straightforward hiring. After submitting your CV, a member of our local Manchester recruitment team will arrange a 15-minute introductory phone call to discuss shift availability and transport options. Successful candidates will attend an informal in-person interview and meet the team at our service home. We provide comprehensive paid induction and shadow shifts prior to solo assignments, ensuring you feel confident from your very first scheduled day.",
+      "shiftDetails": "Rotational day shifts (07:30–15:30) and late shifts (14:30–22:00) with optional waking night cover.",
+      "hiringProcess": [
+        "15-minute introductory telephone screening with our regional care talent team",
+        "Informal in-person interview and brief home visit tour in South Manchester",
+        "Funded Enhanced DBS check, reference verification, and structured paid induction"
+      ],
+      "faqs": [
+        {
+          "q": "Do I need previous care experience or an NVQ qualification?",
+          "a": "No prior experience is necessary. We welcome career changers and provide comprehensive paid induction, shadow shifts, and funded NVQ Level 2/3 qualifications."
+        },
+        {
+          "q": "How does pay work and are weekend premiums available?",
+          "a": "Staff are paid monthly on the 28th via BACS, with an additional £1.50 per hour premium applied to all Saturday and Sunday hours worked."
+        },
+        {
+          "q": "What is the expected start date after an offer?",
+          "a": "Successful applicants typically begin within two to three weeks, following fast-track Enhanced DBS clearance and reference checks."
+        }
+      ],
+      "responsibilities": [
+        "Support adults with learning disabilities in developing daily living skills, meal preparation, and personal budgeting.",
+        "Accompany residents on recreational outings, community appointments, and social activities across Greater Manchester.",
+        "Administer prescribed medications accurately following verified care plans and internal logging guidelines.",
+        "Maintain clear, objective daily shift logs and handovers regarding resident health, emotional wellbeing, and activities.",
+        "Collaborate with senior care coordinators, family liaisons, and NHS multidisciplinary teams to uphold safeguarding standards."
+      ],
+      "qualifications": [
+        "Empathetic communication style with a patient, person-centred approach to care support.",
+        "Willingness to complete an Enhanced DBS background check (fully funded by the employer).",
+        "Ability to commit to regular weekend rotations and shared rota shift patterns.",
+        "Right to work in the UK; full UK driving licence is advantageous but not mandatory."
+      ],
+      "benefits": [
+        "Funded NVQ Level 2/3 qualifications",
+        "Enhanced weekend & holiday pay",
+        "Company pension & paid DBS check"
+      ]
+    },
+    {
       "id": "partner-20261212-12",
       "title": "Fleet Maintenance Technician & Service Coordinator — Charlotte",
       "company": "Piedmont Fleet Logistics Group",

@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261212-9",
+      "title": "Forklift Operator & Material Handler — Columbus",
+      "company": "Midwest Distribution Partners",
+      "location": "Columbus, OH",
+      "country": "US",
+      "pay": "$20.50–$25.00/hr",
+      "schedule": "Full-time",
+      "badge": "Hiring now",
+      "accent": "teal",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-12",
+      "validThrough": "2027-01-26",
+      "image": "/assets/generated/partner-20261212-9.webp",
+      "href": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8R1ZtBsLMJDU&s1=workly_autopost&s7=null&s8=null&s9=33d44172c365",
+      "description": "Welcome to Midwest Distribution Partners. As our Central Ohio regional logistics network continues to expand, we are seeking safety-minded, dependable Forklift Operators and Material Handlers to join our Columbus fulfillment hub. Our team plays a vital role in keeping local supply chains flowing smoothly by managing palletized freight, staging outgoing shipments, and maintaining accurate stock levels across our 350,000-square-foot facility. If you are looking for an organized, modern warehouse environment where safety is genuinely prioritized and floor supervisors treat workers with respect, this position offers the stability and support you need.\n\nYour day begins with a short team stand-up huddle covering daily distribution targets and safety reminders before you head out to your assigned zone. Operating reach trucks, sit-down forklifts, and electric pallet jacks, you will unload arriving freight, scan incoming barcodes into our digital warehouse management system, and replenish high-bay rack locations. Between staging outbound freight for line-haul trailers, you will conduct mandatory pre-trip equipment checks and partner with inventory specialists to verify stock counts. The shift moves at an efficient, steady pace, but we place personal safety and product care well above unrealistic rush quotas.\n\nWe value pay transparency and long-term career growth. Starting wages range from $20.50 to $25.00 per hour depending on verified equipment operating experience, with an additional $1.50 per hour shift differential for overnight schedules. Full-time team members work four consecutive 10-hour shifts, giving you three scheduled consecutive days off every single week. We also invest in our crew's future: operators with strong attendance and teamwork habits regularly advance into inventory control leads, safety captains, or operations supervisor roles within 12 to 18 months.\n\nOur hiring process is straightforward and respectful of your time. Our local talent acquisition team reviews submissions daily and connects with qualified applicants for a brief screening conversation within 48 hours. From there, you will visit our Columbus warehouse for a walking tour and an equipment handling demonstration before receiving a formal offer. If you take pride in steady machine operation and are eager to secure reliable, well-paying warehouse work, submit your application today to start the conversation.",
+      "shiftDetails": "Four 10-hour shifts per week (Day or Night schedules available) with 3 consecutive days off.",
+      "hiringProcess": [
+        "15-minute phone screening with a Columbus logistics recruiter.",
+        "On-site warehouse walkthrough and standard forklift handling assessment.",
+        "Job offer, background verification, and scheduled paid onboarding start date."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need an active OSHA forklift certification prior to applying?",
+          "a": "Prior certified experience is strongly preferred, but we provide full on-site recertification and safety validation during your paid orientation week."
+        },
+        {
+          "q": "What shift schedules and overtime opportunities are available?",
+          "a": "We offer Sun–Wed or Wed–Sat 10-hour shifts (Day: 6:00 AM – 4:30 PM; Night: 5:00 PM – 3:30 AM), with optional voluntary overtime paid at time-and-a-half."
+        },
+        {
+          "q": "How quickly can I begin working after my interview?",
+          "a": "Most candidates complete the practical driving assessment and paperwork within 5 business days, joining new orientation cohorts every Monday morning."
+        }
+      ],
+      "responsibilities": [
+        "Safely operate sit-down forklifts, stand-up reach trucks, and electric pallet jacks in narrow distribution aisles.",
+        "Load and unload commercial freight trailers using handheld RF scanners to record inventory movements accurately.",
+        "Complete pre-shift and post-shift industrial equipment safety inspections and document daily logs.",
+        "Stage outgoing pallet loads at loading docks according to route manifests and scheduled carrier departure times.",
+        "Maintain a clean, debris-free workspace adhering strictly to OSHA and company safety standards."
+      ],
+      "qualifications": [
+        "6+ months of verified experience operating forklifts or reach trucks in a warehouse environment.",
+        "Ability to lift up to 50 lbs periodically and work on your feet comfortably throughout a 10-hour shift.",
+        "Familiarity with RF barcode scanners and basic electronic warehouse inventory systems.",
+        "At least 18 years of age with reliable transportation to our Columbus facility."
+      ],
+      "benefits": [
+        "Medical, Dental & Vision Coverage",
+        "401(k) Plan with 5% Match",
+        "Paid Time Off & Safety Boot Stipend"
+      ]
+    },
+    {
       "id": "partner-20261211-8",
       "title": "Medical Assistant & Patient Care Coordinator — Chicago",
       "company": "Midwest Health & Wellness Partners",

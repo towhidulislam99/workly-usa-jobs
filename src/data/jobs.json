@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261212-12",
+      "title": "Fleet Maintenance Technician & Service Coordinator — Charlotte",
+      "company": "Piedmont Fleet Logistics Group",
+      "location": "Charlotte, NC",
+      "country": "US",
+      "pay": "$24–$31/hr",
+      "schedule": "Full-time",
+      "badge": "Hiring now",
+      "accent": "blue",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-12",
+      "validThrough": "2027-01-26",
+      "image": "/assets/generated/partner-20261212-12.webp",
+      "href": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8KaXHSHeEv2D&s1=workly_autopost&s7=null&s8=null&s9=432e4e8414dc",
+      "description": "At Piedmont Fleet Logistics Group, our service shop is the beating heart of our regional distribution network. Operating out of our central Charlotte terminal, our technicians ensure that dozens of commercial vans and mid-duty box trucks depart safely and on time every single day. We run a collaborative, safety-focused shop culture where mechanics and service coordinators partner directly with drivers, terminal supervisors, and parts vendors. If you appreciate clean workspaces, modern diagnostic equipment, and a team where your expertise is genuinely respected, this position offers stability and everyday purpose.\n\nYour day begins with a swift handover meeting reviewing overnight dispatch logs and telematics maintenance alerts. Throughout your shift, you will perform scheduled preventative maintenance, manage tire rotations, complete brake service, and run OBD-II electrical diagnostics across gas and light commercial vehicles. Alongside mechanical turnarounds, you will maintain clear maintenance logs inside our digital asset management portal, track inventory usage for high-turn consumables, and occasionally conduct quick pre-trip checks alongside morning route drivers.\n\nWe provide competitive compensation starting at $24.00 to $31.00 per hour depending on verifiable shop background and technical ASE certifications, plus an additional $2.50 per hour shift premium for late-afternoon shifts. Full-time positions feature guaranteed 40-hour workweeks, voluntary scheduled overtime paid at time-and-a-half, and comprehensive healthcare coverage starting on day thirty. Piedmont actively invests in continuing technician training, providing reimbursement for ASE testing, diesel certifications, and manufacturer scan-tool courses to support your career growth into a Lead Master Technician or Fleet Supervisor role.\n\nApplying is direct and respectful of your time. Complete our brief online application form, and our shop manager will review your submission within one business day. Qualified candidates complete a 20-minute phone screen followed by a practical shop tour and paid safety assessment.",
+      "shiftDetails": "First Shift (6:00 AM – 2:30 PM) or Second Shift (2:00 PM – 10:30 PM), Monday through Friday with rotating Saturday mornings.",
+      "hiringProcess": [
+        "Submit quick profile and upload mechanic resume or mechanical background history",
+        "20-minute initial phone conversation with our shop operations talent partner",
+        "On-site shop walk-through, bench tool review, and written offer package within 48 hours"
+      ],
+      "faqs": [
+        {
+          "q": "Do I need my own complete mechanic tool set?",
+          "a": "Basic hand tools and roll cart are expected, but Piedmont supplies all diagnostic scan computers, heavy lifting equipment, torque wrenches, and pneumatic specialty tools."
+        },
+        {
+          "q": "What certifications are required prior to starting?",
+          "a": "A valid state driver's license with a clean record is mandatory. ASE certifications in Brakes (A5) or Electrical (A6) are preferred but can be acquired on company sponsorship during your first 9 months."
+        },
+        {
+          "q": "How fast can I start working if extended an offer?",
+          "a": "Following background verification and standard drug screening, new team members typically begin within 5 to 7 business days."
+        }
+      ],
+      "responsibilities": [
+        "Conduct systematic preventative maintenance inspections (PMI) on light-to-medium fleet vehicles, including oil changes, fluids, and tire wear checks",
+        "Diagnose mechanical, suspension, cooling, and electrical faults using modern handheld diagnostic scan tools and manufacturer manuals",
+        "Document service orders, warranty claims, and parts utilization accurately within our fleet management software",
+        "Maintain a clean, organized, and OSHA-compliant shop bay, adhering strictly to chemical disposal and battery handling protocols",
+        "Collaborate with terminal dispatch to clear grounded delivery units efficiently ahead of peak route distribution hours"
+      ],
+      "qualifications": [
+        "1+ years of professional automotive or commercial fleet maintenance experience, or graduate of an accredited technical trade program",
+        "Valid US driver's license with a satisfactory driving record suitable for moving fleet vehicles around yard bays",
+        "Comfortable lifting up to 50 lbs, standing for extended periods, and working safely with industrial shop shop machinery",
+        "Strong verbal and digital communication habits to accurately log service intervals on shop tablets"
+      ],
+      "benefits": [
+        "Medical, dental, and vision insurance after 30 days",
+        "Annual tool allowance ($800) and steel-toe boot voucher",
+        "401(k) matching at 4% with immediate vesting"
+      ]
+    },
+    {
       "id": "partner-20261212-10",
       "title": "Inventory Control & Receiving Clerk — Indianapolis",
       "company": "Heartland Distribution Partners",

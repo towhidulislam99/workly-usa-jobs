@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261212-16",
+      "title": "Pharmacy Order Fulfillment Specialist — Louisville",
+      "company": "River City Rx Logistics",
+      "location": "Louisville, KY",
+      "country": "US",
+      "pay": "$20.50–$25.50/hr",
+      "schedule": "Full-time",
+      "badge": "Verified pay",
+      "accent": "blue",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-12",
+      "validThrough": "2027-01-26",
+      "image": "/assets/generated/partner-20261212-16.webp",
+      "href": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8R1ZtBsLMJDU&s1=workly_autopost&s7=null&s8=null&s9=63adb71237f7",
+      "description": "River City Rx Logistics is expanding our climate-controlled healthcare supply hub in South Louisville. As a Pharmacy Order Fulfillment Specialist, you play an essential role behind the scenes of modern patient care. Every tote you pack contains life-critical maintenance medications, specialty therapies, and clinical supplies destined for regional hospitals, long-term care homes, and outpatient clinics across the Midwest. We pride ourselves on a welcoming, safety-focused culture where precision is valued far more than reckless rushing, and where team members treat every order as if it were headed to their own family member.\n\nYour workday centers on structured, efficient material flow within our state-of-the-art facility. Shifts begin with a five-minute team safety huddle before transitioning to automated dispensing lanes and high-density sorting bays. Using ergonomic RF wrist scanners and light-directed pick stations, you will verify National Drug Code (NDC) barcodes, inspect tamper-evident seals, package temperature-sensitive medications with precise coolant packs, and stage completed parcels for evening courier departures. You will collaborate closely with licensed distribution pharmacists and quality inspectors to ensure zero inventory discrepancies throughout your shift.\n\nWe believe in complete compensation transparency. Starting pay ranges from $20.50 to $25.50 per hour depending on verifiable logistics or healthcare clerk experience, with an automatic $1.50/hr shift differential for evening schedules. We offer steady 4x10 schedules with consistent start times so you can easily organize your personal life. Beyond competitive wages, River City Rx Logistics invests in your career: we fully sponsor state Pharmacy Technician (CPhT) certification courses, opening direct pathways into inventory auditing, sterile compounding support, and supervisory operations within your first 12 to 18 months.\n\nGetting started is straightforward and transparent. Complete our brief 5-minute online questionnaire, and our Louisville recruiting team will review your application within 24 business hours. If selected, you'll complete a brief 20-minute phone screen followed by an on-site facility walk-through and meet-and-greet with the shift supervisor. We provide full paid training from day one, so whether you come from retail, general warehousing, or customer service, we are excited to help you launch a rewarding healthcare logistics career.",
+      "shiftDetails": "Full-time 4x10 schedules: Day Shift (6:00 AM – 4:30 PM) or Afternoon Shift (3:00 PM – 1:30 AM), Monday through Thursday.",
+      "hiringProcess": [
+        "Submit a brief 5-minute online application detailing your background.",
+        "Complete a 20-minute introductory phone screening with our local talent coordinator.",
+        "Attend an on-site warehouse walk-through, supervisor interview, and receive a prompt hiring decision."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need a pharmacy technician license to apply?",
+          "a": "No prior license is required to start. We hire candidates based on work ethic and attention to detail, providing comprehensive paid on-the-job training and full sponsorship for your CPhT certification."
+        },
+        {
+          "q": "What are the physical requirements and work environment like?",
+          "a": "Our facility is fully climate-controlled, well-lit, and clean. You will need to stand and walk during your shift, use barcode scanners, and comfortably lift medical supply totes weighing up to 30 lbs."
+        },
+        {
+          "q": "How quickly can I expect to start if selected?",
+          "a": "Most applicants complete the background check and screening process within 3 to 5 business days, with new onboarding cohorts beginning every alternating Monday."
+        }
+      ],
+      "responsibilities": [
+        "Pick, verify, and package prescription medications and healthcare supplies using RF scanning systems.",
+        "Assemble temperature-monitored cold-chain coolers with proper coolant packs and thermal insulation.",
+        "Perform periodic cycle counts and reconcile stock discrepancies alongside licensed pharmacy staff.",
+        "Stage completed, manifest-labeled totes on designated outbound shipping docks for carrier dispatch.",
+        "Maintain a clean, sanitized, and compliant workstation adhering strictly to FDA and OSHA guidelines."
+      ],
+      "qualifications": [
+        "High school diploma, GED, or equivalent work history.",
+        "Strong attention to detail with proven ability to match numerical codes and product descriptions accurately.",
+        "Ability to stand, bend, and lift up to 30 lbs consistently in an active fulfillment environment.",
+        "Reliable transportation and a dependable record of punctuality and attendance."
+      ],
+      "benefits": [
+        "Comprehensive medical, dental & vision",
+        "401(k) with 5% company match",
+        "Paid CPhT certification sponsorship"
+      ]
+    },
+    {
       "id": "partner-20261212-14",
       "title": "Residential Support Worker — Manchester",
       "company": "Northern Care Pathways",

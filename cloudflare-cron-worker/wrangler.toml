@@ -1,0 +1,14 @@
+name = "workly-cron-trigger"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = [
+  "17 12 * * *",
+  "17 14 * * *",
+  "17 16 * * *",
+  "17 18 * * *",
+  "17 20 * * *",
+  "17 22 * * *",
+  "17 0 * * *"
+]

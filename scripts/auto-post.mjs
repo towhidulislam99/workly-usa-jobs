@@ -34,7 +34,7 @@ const COUNTRY_BY_HOUR = {
   0: 'CA'
 }
 const targetCountry = COUNTRY_BY_HOUR[utcHour] || COUNTRY_BY_HOUR[(utcHour + 23) % 24] || 'US'
-const isManualRun = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch'
+const isManualRun = process.env.AUTO_POST_MODE === 'manual'
 const blogsTodayCount = (blogsData.posts || []).filter((p) => p.datePosted === today).length
 const shouldPostBlog = isManualRun || (utcHour >= 12 && utcHour <= 15 && blogsTodayCount < 1) || (utcHour >= 20 && utcHour <= 23 && blogsTodayCount < 2)
 

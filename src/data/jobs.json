@@ -357,6 +357,63 @@
   ],
   "partnerJobs": [
     {
+      "id": "partner-20261212-10",
+      "title": "Inventory Control & Receiving Clerk — Indianapolis",
+      "company": "Heartland Distribution Partners",
+      "location": "Indianapolis, IN",
+      "country": "US",
+      "pay": "$21–$26/hr",
+      "schedule": "Full-time",
+      "badge": "Verified pay",
+      "accent": "navy",
+      "featured": true,
+      "popular": true,
+      "remote": false,
+      "datePosted": "2026-12-12",
+      "validThrough": "2027-01-26",
+      "image": "/assets/generated/partner-20261212-10.webp",
+      "href": "https://motifiles.com/show.php?l=0&u=2493163&id=75217&tracking_id=workly_autopost",
+      "description": "At Heartland Distribution Partners, our facility keeps critical industrial supplies and consumer goods moving smoothly across the Midwest. As an Inventory Control & Receiving Clerk, you are the backbone of our inbound accuracy and warehouse integrity. When freight trailers arrive at our dock bays, you are the dedicated professional who verifies that every carton, pallet, and SKU matches our procurement orders down to the exact unit count. You will join an experienced logistics team that prioritizes worker safety, clear daily communication, and steady teamwork over chaotic, unsafe rushing.\n\nA typical shift starts with a brief 10-minute floor huddle to review inbound dock schedules, prioritize incoming freight, and assign designated warehouse zones. Throughout the day, you will operate handheld RF barcode scanners, unbox sampling pallets, inspect incoming shipments for transit damage, and confirm bills of lading (BOL). Approximately 60% of your shift is spent actively inspecting and staging pallets on the receiving dock using electric walkie jacks, while the remaining 40% involves conducting targeted cycle counts, investigating physical variance discrepancies, and logging inventory adjustments directly into our warehouse management system (WMS).\n\nWe believe in complete transparency regarding your schedule, earnings, and long-term future. This position offers a starting hourly wage of $21.00 to $26.00 per hour depending on verified inventory experience, paid bi-weekly via direct deposit. We run consistent Monday through Friday day shifts with predictable weekend hours, meaning you never have to guess when your workweek ends. Heartland actively invests in internal career growth: successful inventory clerks regularly step up into Inventory Team Lead, Inbound Dock Supervisor, or Logistics Purchasing Coordinator roles within 12 to 18 months.\n\nOur hiring process is straightforward, prompt, and respectful of your time. Once you submit your application, our local HR coordinator reviews your background within two business days. Qualified applicants are contacted for a brief screening conversation, followed immediately by an onsite visit to tour the distribution center, observe the receiving line, and meet your prospective supervisor. We aim to extend offers quickly so you can plan your transition with confidence.",
+      "shiftDetails": "Monday–Friday, 7:00 AM – 3:30 PM (occasional voluntary overtime during end-of-quarter audits)",
+      "hiringProcess": [
+        "15-minute introductory phone screening to confirm schedule and inventory background.",
+        "30-minute onsite distribution center tour and informal interview with the Inventory Supervisor.",
+        "Job offer and standard background screening with your official start date within 7 to 10 business days."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need previous experience with warehouse management software (WMS)?",
+          "a": "General inventory or stockroom familiarity is preferred, but we provide two full weeks of structured, paid training on our specific RF scanning hardware and internal inventory software."
+        },
+        {
+          "q": "Is overtime mandatory for this position?",
+          "a": "Overtime is generally voluntary and offered around peak seasonal shipments or quarterly audits, compensated at 1.5x your base hourly rate ($31.50–$39.00/hr)."
+        },
+        {
+          "q": "How soon will I begin work after accepting an offer?",
+          "a": "Most selected candidates finalize their standard onboarding paperwork and report for Day 1 orientation within 7 to 10 days of completing the in-person interview."
+        }
+      ],
+      "responsibilities": [
+        "Inspect inbound freight shipments, verify packing slips against purchase orders, and document discrepancies immediately.",
+        "Conduct daily cycle counts and reconciliation audits across multi-tier pallet racking using wireless RF scanners.",
+        "Accurately input received goods, serial numbers, and storage bin locations into the central warehouse management system.",
+        "Operate manual and electric pallet jacks safely to move verified pallets to designated warehouse put-away lanes.",
+        "Collaborate with dock leads and quality assurance to isolate, tag, and process damaged or non-conforming vendor inventory."
+      ],
+      "qualifications": [
+        "At least 1 year of experience in warehouse receiving, inventory control, shipping, or stockroom operations.",
+        "Ability to stand, walk, and maneuver active warehouse aisles throughout an 8-hour shift and lift up to 45 lbs safely.",
+        "Familiarity with RF barcode scanners and comfort working with basic computer data entry systems.",
+        "Strong attention to detail, basic arithmetic skills, and a proven history of reliable attendance."
+      ],
+      "benefits": [
+        "Medical, dental & vision",
+        "401(k) with 4% match",
+        "Paid time off & holidays"
+      ]
+    },
+    {
       "id": "partner-20261212-9",
       "title": "Forklift Operator & Material Handler — Columbus",
       "company": "Midwest Distribution Partners",
